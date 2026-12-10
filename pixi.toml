@@ -1,0 +1,14 @@
+[workspace]
+name = "still-moving-yoga-site"
+description = "Static website for Still Moving Yoga (GitHub Pages)"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
+
+[dependencies]
+python = "3.12.*"
+
+[tasks]
+# Preview the site locally at http://localhost:8000
+serve = "python -m http.server 8000"
+# Rebuild data/schedule.json from bsport (needs BSPORT_ICS_URLS in the environment)
+build-schedule = "python scripts/build_schedule.py"

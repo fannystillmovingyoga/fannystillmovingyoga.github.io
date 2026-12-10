@@ -1,0 +1,16 @@
+# pixi environments
+.pixi/
+*.egg-info
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local secrets (bsport links must never be committed)
+.env

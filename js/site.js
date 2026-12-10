@@ -1,0 +1,162 @@
+/* Still Moving Yoga: shared script for every page (menu, schedule, forms). */
+(function () {
+  var doc = document;
+  doc.documentElement.classList.add('js');
+  var MYSORE_URL = doc.body.getAttribute('data-mysore-url') || 'mysore-living-room.html';
+
+  /* ---------- Menu on small screens ---------- */
+  var toggle = doc.querySelector('.nav-toggle');
+  var nav = doc.getElementById('site-nav');
+  function closeMenu() { if (nav) nav.classList.remove('open'); if (toggle) toggle.setAttribute('aria-expanded', 'false'); }
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  /* ================================================================
+     STUDIO SCHEDULE: SYNCED WITH BSPORT
+     On the live site the classes come from data/schedule.json, which a
+     GitHub Action (.github/workflows/schedule.yml) rebuilds about once an
+     hour from Fanny's private bsport calendar links (scripts/build_schedule.py).
+     Mysore Living Room Saturdays come from data/mysore.json.
+     The list below is EXAMPLE data, shown only while data/schedule.json
+     is missing (for example in the design preview). When real data loads,
+     the "Example dates" lines (class="sample") are hidden automatically.
+     ================================================================ */
+  var raw = [
+    ['Tue', '08', 'Dec', '19:30', 'Slow Flow', 'Yoga Moves'],
+    ['Wed', '09', 'Dec', '07:00', 'Ashtanga', 'Yogapoint'],
+    ['Wed', '09', 'Dec', '20:00', 'Yin', 'De Flow Studio'],
+    ['Fri', '11', 'Dec', '18:30', 'Vinyasa', 'Yoga Moves'],
+    ['Sun', '13', 'Dec', '10:00', 'Slow Flow', 'Yogapoint'],
+    ['Mon', '14', 'Dec', '12:15', 'Vinyasa', 'De Flow Studio'],
+    ['Tue', '15', 'Dec', '07:00', 'Ashtanga', 'Yogapoint'],
+    ['Wed', '16', 'Dec', '19:00', 'Yin', 'Yoga Moves'],
+    ['Sat', '19', 'Dec', '07:30', 'Mysore', 'Mysore Living Room', 'full']
+  ];
+  var studios = {
+    'Yogapoint': 'https://yogapoint.nl/lesrooster/oudegracht-utrecht/',
+    'De Flow Studio': 'https://deflowstudio.nl/lesrooster/',
+    'Yoga Moves': 'https://www.yogamoves.nl/schedule1',
+    'Mysore Living Room': MYSORE_URL
+  };
+  var colors = { Ashtanga: '#4A3626', Mysore: '#4A3626', Vinyasa: '#7D5F45', 'Slow Flow': '#B39C83', Yin: '#D3C3AE' };
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function dot(style) { return '<i class="dot" style="background:' + (colors[style] || '#B39C83') + '"></i>'; }
+  function classes(filter) {
+    return raw.filter(function (r) {
+      return filter === 'All' || r[4] === filter || (filter === 'Ashtanga' && r[4] === 'Mysore');
+    }).map(function (r) {
+      return { day: r[0], num: r[1], month: r[2], time: r[3], style: r[4], place: r[5], href: studios[r[5]],
+        cta: r[6] === 'full' ? 'Fully booked' : 'Book' };
+    });
+  }
+
+  var nextList = doc.getElementById('nextList');
+  function renderNext() {
+    if (!nextList) return;
+    nextList.innerHTML = classes('All').slice(0, 6).map(function (c) {
+      return '<a class="next-row" href="' + esc(c.href) + '">' +
+        '<span class="next-date"><b>' + esc(c.num) + '</b><span>' + esc(c.day) + '</span></span>' +
+        '<span class="next-what"><b>' + dot(c.style) + esc(c.style) + '</b><span>' + esc(c.time) + ' · ' + esc(c.place) + '</span></span>' +
+        '<span class="next-cta">' + esc(c.cta) + ' →</span></a>';
+    }).join('');
+  }
+  renderNext();
+
+  var allList = doc.getElementById('allList');
+  var chips = [].slice.call(doc.querySelectorAll('[data-chip]'));
+  var empty = doc.getElementById('schedEmpty');
+  function renderAll(filter) {
+    if (!allList) return;
+    var list = classes(filter);
+    allList.innerHTML = list.map(function (c) {
+      return '<div class="sched-row">' +
+        '<span class="s-meta"><span class="s-date">' + esc(c.day + ' ' + c.num + ' ' + c.month) + '</span><span class="s-time">' + esc(c.time) + '</span></span>' +
+        '<span class="s-style">' + dot(c.style) + esc(c.style) + '</span>' +
+        '<span class="s-place">' + esc(c.place) + '</span>' +
+        '<a class="s-cta" href="' + esc(c.href) + '">' + esc(c.cta) + ' →</a></div>';
+    }).join('');
+    if (empty) empty.hidden = list.length !== 0;
+    chips.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-chip') === filter)); });
+  }
+  chips.forEach(function (b) { b.addEventListener('click', function () { renderAll(b.getAttribute('data-chip')); }); });
+  renderAll('All');
+
+  /* Load the live schedule (data/schedule.json) when it exists. */
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  if ((nextList || allList) && window.fetch) {
+    fetch('data/schedule.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (data) {
+      var now = Date.now();
+      var live = (data.classes || []).filter(function (c) { return new Date(c.start).getTime() > now - 3600000; });
+      raw = live.map(function (c) {
+        // c.start is already in Amsterdam time: read the parts straight from the string.
+        var d = c.start.slice(0, 10).split('-'), t = c.start.slice(11, 16);
+        var wd = DAYS[new Date(Date.UTC(+d[0], +d[1] - 1, +d[2])).getUTCDay()];
+        return [wd, d[2], MONTHS[+d[1] - 1], t, c.style, c.studio, c.full ? 'full' : ''];
+      });
+      [].slice.call(doc.querySelectorAll('.sample')).forEach(function (el) { el.hidden = true; });
+      renderNext();
+      var pressed = chips.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+      renderAll(pressed ? pressed.getAttribute('data-chip') : 'All');
+    }).catch(function () { /* no live data yet: keep the example dates */ });
+  }
+
+  /* ---------- Forms (Web3Forms) ----------
+     Until YOUR_WEB3FORMS_ACCESS_KEY is replaced in the three form pages,
+     a form only shows its thank-you message and sends NOTHING. */
+  [].slice.call(doc.querySelectorAll('form[data-form]')).forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var wrap = form.closest('[data-form-wrap]');
+      var thanks = wrap.parentNode.querySelector('[data-form-thanks]');
+      var btn = form.querySelector('button[type=submit]');
+      var key = form.querySelector('[name=access_key]');
+      function done() { wrap.hidden = true; thanks.hidden = false; }
+      if (!key || key.value === 'YOUR_WEB3FORMS_ACCESS_KEY') { done(); return; }
+      var label = btn.textContent; btn.disabled = true; btn.textContent = '…';
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      }).then(function (r) {
+        if (r.status !== 200) throw new Error('status ' + r.status);
+        form.reset(); done();
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = label;
+        var msg = form.querySelector('.form-error');
+        if (!msg) { msg = doc.createElement('p'); msg.className = 'form-error'; msg.setAttribute('role', 'alert'); form.appendChild(msg); }
+        msg.textContent = 'Sending did not work. Please try again or email fanny.stillmovingyoga@gmail.com. / Versturen is niet gelukt. Probeer het opnieuw of mail naar fanny.stillmovingyoga@gmail.com.';
+      });
+    });
+  });
+
+  /* ---------- Preview only: all pages in one file, switched by the #name in the address ---------- */
+  if (doc.body.hasAttribute('data-router')) {
+    var pages = [].slice.call(doc.querySelectorAll('main[data-route]'));
+    var links = nav ? [].slice.call(nav.querySelectorAll('a')) : [];
+    var go = function () {
+      var name = (location.hash || '').slice(1) || 'home';
+      var target = null;
+      var page = pages.filter(function (p) { return p.getAttribute('data-route') === name; })[0];
+      if (!page) { target = doc.getElementById(name); page = target && target.closest('main[data-route]'); }
+      if (!page) page = pages[0];
+      pages.forEach(function (p) { p.hidden = p !== page; });
+      links.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + page.getAttribute('data-route')) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      closeMenu();
+      if (target) target.scrollIntoView();
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+    window.addEventListener('hashchange', go);
+    go();
+  }
+})();

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  STILL MOVING YOGA WEBSITE. Setup notes are in README.txt:
+  1. Forms: connected to Web3Forms (access key added 10 Dec 2026). Submissions go to fanny.stillmovingyoga@gmail.com.
+  2. Class dates are examples until the schedule is synced with bsport (see js/site.js).
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group classes · Still Moving Yoga</title>
+<meta name="description" content="Ashtanga, Vinyasa, Slow Flow and Yin classes with Fanny at studios around Utrecht: this week's schedule and booking links.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Still Moving Yoga">
+<meta property="og:title" content="Group classes · Still Moving Yoga">
+<meta property="og:description" content="Ashtanga, Vinyasa, Slow Flow and Yin classes with Fanny at studios around Utrecht: this week's schedule and booking links.">
+<meta property="og:url" content="https://stillmovingwithfanny.com/classes.html">
+<meta property="og:image" content="https://stillmovingwithfanny.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Karla:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mysore-url="mysore-living-room.html">
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="img/logo.png" alt="" width="158" height="158"><span>Still Moving Yoga</span></a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Main">
+<a href="classes.html" aria-current="page">Classes</a>
+<a href="mysore-living-room.html">Mysore Living Room</a>
+<a href="kids-yoga.html">Kids yoga</a>
+<a href="private-events.html">Private &amp; Events</a>
+<a href="index.html#retreats">Retreats</a>
+<a href="about.html">About</a>
+</nav>
+</div></header>
+
+<main>
+<section class="section">
+<div class="wrap narrow stack-lg">
+<div class="stack">
+<h1 class="h1">Group <em>classes</em></h1>
+<p class="text">I deliberately let go of my fixed weekly classes to teach as a guest teacher instead. It brings me into different communities, lets me guide a wider range of yoga styles, and has me teaching on different days and at different times - and that gives me a lot of energy! It does mean my classes move around, so you'll always find the latest dates right here.</p>
+</div>
+<div class="stack">
+<div class="chips" role="group" aria-label="Filter by style">
+<button type="button" class="chip" data-chip="All" aria-pressed="true">All</button>
+<button type="button" class="chip" data-chip="Ashtanga" aria-pressed="false">Ashtanga</button>
+<button type="button" class="chip" data-chip="Vinyasa" aria-pressed="false">Vinyasa</button>
+<button type="button" class="chip" data-chip="Slow Flow" aria-pressed="false">Slow Flow</button>
+<button type="button" class="chip" data-chip="Yin" aria-pressed="false">Yin</button>
+</div>
+<div class="sched">
+<!-- Filled from bsport (see STUDIO SCHEDULE note in js/site.js) --><div id="allList" data-source="bsport"></div>
+<p class="empty" id="schedEmpty" hidden>No classes in this style this week. Follow me on <a href="https://www.instagram.com/fanny._.gillet/">Instagram</a> for last-minute guest classes.</p>
+</div>
+<p class="sample">Example dates. The live schedule will sync with the studios.</p>
+<p class="ig-follow">Last-minute guest classes are announced on <a class="ig-link" href="https://www.instagram.com/fanny._.gillet/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>Instagram</a>.</p>
+</div>
+</div>
+</section>
+
+<section class="band section">
+<div class="wrap stack-lg">
+<div class="styles">
+<div class="style" style="border-top-color:#4A3626"><h3 class="h3">Ashtanga</h3><p>A set sequence moved with the breath; led classes and Mysore self-practice.</p><p class="tag">Dynamic</p></div>
+<div class="style" style="border-top-color:#7D5F45"><h3 class="h3">Vinyasa</h3><p>Creative flowing sequences that change from class to class.</p><p class="tag">Flowing</p></div>
+<div class="style" style="border-top-color:#B39C83"><h3 class="h3">Slow Flow</h3><p>Gentle movement, longer holds, breathwork and/or meditation.</p><p class="tag">Unhurried</p></div>
+<div class="style" style="border-top-color:#D3C3AE"><h3 class="h3">Yin Yoga</h3><p>Slow, passive holds that release deep tissue and quiet the mind.</p><p class="tag">Restorative</p></div>
+</div>
+<div class="stack">
+<p class="eyebrow">Book directly at the studio</p>
+<div class="studios">
+<a class="studio" href="https://yogapoint.nl/lesrooster/oudegracht-utrecht/"><b>Yogapoint</b><span>Schedule →</span></a>
+<a class="studio" href="https://deflowstudio.nl/lesrooster/"><b>De Flow Studio</b><span>Schedule →</span></a>
+<a class="studio" href="https://www.yogamoves.nl/schedule1"><b>Yoga Moves</b><span>Schedule →</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap narrow stack-lg">
+<h2 class="h2">Good <em>to know</em></h2>
+<div class="faq">
+<details><summary>Which class suits me as a beginner?</summary><p>Every style I teach is open to beginners, so you can start with whichever one you feel drawn to. In every class I offer options and variations, so you can move at your own pace and feel safe and at ease. If you'd like a gentle start, Slow Flow and Yin have slower movement and longer holds. Just let me know before class that you're new, so I can support you along the way.</p></details>
+<details><summary>Do I need a membership at the studio?</summary><p>Each studio has its own options, such as single classes, class cards or memberships. Click "Book" next to a class to see what that studio offers.</p></details>
+<details><summary>How do I book a studio class?</summary><p>Click "Book" next to the class, and you'll go straight to the studio's own schedule.</p></details>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-top">
+<span class="footer-id"><span class="footer-brand">Still Moving Yoga</span><span class="footer-kvk">KVK 90897501</span></span>
+<span class="footer-links"><a href="https://www.instagram.com/fanny._.gillet/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>Instagram</a><a href="mailto:fanny.stillmovingyoga@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>fanny.stillmovingyoga@gmail.com</a></span>
+</div>
+<div class="wrap footer-bottom">
+<details>
+<summary>Privacy</summary>
+<p>When you use a form on this website, I receive your name, email address and the details you share, such as your preferred date or anything you'd like me to know about an injury. I use this only to handle your booking or request and to contact you about it. Your details are processed by Web3Forms, the form service that delivers them to my email, and stored in my email. I don't sell or share them. This site uses no tracking cookies. Want your details removed or have a question? <a href="mailto:fanny.stillmovingyoga@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>fanny.stillmovingyoga@gmail.com</a></p>
+
+</details>
+<p class="made">Still Moving Yoga - Created with care</p>
+</div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>

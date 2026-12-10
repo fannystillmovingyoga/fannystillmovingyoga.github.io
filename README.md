@@ -1,0 +1,69 @@
+# Still Moving Yoga website
+
+Static website (plain HTML/CSS/JS, no build step) hosted on GitHub Pages.
+Python is only used to sync the class schedule from bsport, and the environment is managed with [pixi](https://pixi.sh).
+
+## Local development
+
+```bash
+pixi install            # once: creates the Python environment
+pixi run serve          # preview at http://localhost:8000
+```
+
+Edit the HTML/CSS directly and refresh the browser. Pushing to `main` publishes the site.
+
+## Structure
+
+| Path | What |
+|------|------|
+| `index.html` | Home |
+| `classes.html` | Group classes: schedule, styles, studio links |
+| `mysore-living-room.html` | Mysore Living Room: info, booking form |
+| `kids-yoga.html` | Peuter- & Kleuteryoga (Dutch): lessons, prices, form |
+| `private-events.html` | Private, corporate & events: request form |
+| `about.html` | About Fanny |
+| `css/style.css` | All styling (shared by every page) |
+| `js/site.js` | Menu, schedule and forms (shared by every page) |
+| `data/` | `schedule.json` (built automatically) and `mysore.json` |
+| `scripts/`, `.github/` | Hourly bsport schedule update on GitHub Actions |
+| `img/` | Photos and illustrations |
+
+The header, menu and footer are repeated in each page. When you change one, change it in all six pages.
+
+## Content that needs manual updates
+
+- **Mysore Living Room dates**, in two places that must match:
+  - `data/mysore.json` (shown in "Next up" and the schedule)
+  - `mysore-living-room.html`, the "Which Saturday?" list in the booking form
+- **Kids yoga dates**: in `kids-yoga.html`, the "Komende lessen" rows and the matching
+  options in the form ("Waarvoor wil je je aanmelden?").
+
+## Forms
+
+Forms are sent through [Web3Forms](https://web3forms.com) (free plan: 250 submissions/month),
+one access key per page in the hidden `access_key` field of `mysore-living-room.html`,
+`private-events.html` and `kids-yoga.html`. Submissions are emailed to Fanny's Gmail.
+Web3Forms access keys are meant to be public, so committing them is fine.
+
+## Studio class schedule (bsport sync)
+
+`scripts/build_schedule.py` reads Fanny's private bsport "Sync calendar" links and writes
+`data/schedule.json` (next 60 days, group classes only). `.github/workflows/schedule.yml`
+runs it every hour and commits the file only when the classes change.
+
+Setup: add the repository secret **`BSPORT_ICS_URLS`** (Settings → Secrets and variables → Actions)
+with the bsport links, one per line (one per studio). **Never commit these links.**
+
+To run it locally:
+
+```bash
+BSPORT_ICS_URLS="https://..." pixi run build-schedule
+```
+
+Until `data/schedule.json` exists, the site shows example dates with an "Example dates" note.
+
+## Publishing (GitHub Pages)
+
+Settings → Pages → Source: *Deploy from a branch*, branch `main`, folder `/ (root)`.
+The pages' social-media tags point to `https://stillmovingwithfanny.com`; to use that domain,
+set it under Settings → Pages → Custom domain and point the domain's DNS at GitHub Pages.

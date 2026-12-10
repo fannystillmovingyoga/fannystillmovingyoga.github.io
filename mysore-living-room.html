@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  STILL MOVING YOGA WEBSITE. Setup notes are in README.txt:
+  1. Forms: connected to Web3Forms (access key added 10 Dec 2026). Submissions go to fanny.stillmovingyoga@gmail.com.
+  2. Class dates are examples until the schedule is synced with bsport (see js/site.js).
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mysore Living Room · Still Moving Yoga</title>
+<meta name="description" content="A cozy Saturday morning of Ashtanga Mysore practice at home in Utrecht-Oost. Max 8 people, all levels welcome.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Still Moving Yoga">
+<meta property="og:title" content="Mysore Living Room · Still Moving Yoga">
+<meta property="og:description" content="A cozy Saturday morning of Ashtanga Mysore practice at home in Utrecht-Oost. Max 8 people, all levels welcome.">
+<meta property="og:url" content="https://stillmovingwithfanny.com/mysore-living-room.html">
+<meta property="og:image" content="https://stillmovingwithfanny.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Karla:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mysore-url="mysore-living-room.html">
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="img/logo.png" alt="" width="158" height="158"><span>Still Moving Yoga</span></a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Main">
+<a href="classes.html">Classes</a>
+<a href="mysore-living-room.html" aria-current="page">Mysore Living Room</a>
+<a href="kids-yoga.html">Kids yoga</a>
+<a href="private-events.html">Private &amp; Events</a>
+<a href="index.html#retreats">Retreats</a>
+<a href="about.html">About</a>
+</nav>
+</div></header>
+
+<main>
+<section class="section">
+<div class="wrap split mysore-top">
+<img src="img/mysore.jpg" alt="A Mysore Living Room session: students practicing on their mats in a warm living room with a wood stove" style="width:100%;object-fit:cover;object-position:50% 55%">
+<div class="stack-lg">
+<div class="stack">
+<h1 class="h1">Mysore <em>Living Room</em></h1>
+<p class="text">Once to twice a month we open up our home for a cozy Saturday morning of Ashtanga Mysore practice. You move through your own sequence at your own pace while I guide each of you individually, in a safe, warm space. All levels are welcome, from complete beginners to seasoned practitioners, whether you're feeling fit and strong or working with an injury or discomfort; just let me know beforehand so I can support you well. After the practice, you are welcome to stick around for coffee, tea, cake and a chat to connect with the community of practitioners.</p>
+</div>
+<dl class="keyfacts">
+<div><dt>When</dt><dd>Saturday 07:30-09:00</dd></div>
+<div><dt>After</dt><dd>Coffee, tea &amp; chat from 09:00 (optional)</dd></div>
+<div><dt>Group</dt><dd>Max 8 people · €12 per session</dd></div>
+<div><dt>Where</dt><dd>Utrecht-Oost (Oudwijk) · address after booking</dd></div>
+<div><dt>Bring</dt><dd>Your own mat</dd></div>
+</dl>
+<p class="note">With only 8 spots, every mat counts. If you can't come, please tell me 24 hours in advance so I can offer your spot to someone else. After that, the €12 still applies.</p>
+<div class="actions"><a class="btn" href="#book">Book your spot</a></div>
+</div>
+</div>
+</section>
+
+<section class="band section">
+<div class="wrap split">
+<div class="form-card" id="book">
+<div data-form-wrap>
+<div class="stack">
+<div>
+<h2 class="h3">Book your spot</h2>
+<p class="hint">Fill in the form and I'll get back to you within 48 hours.</p>
+</div>
+<form class="form" data-form>
+<label for="m-name">Name<input id="m-name" type="text" name="name" autocomplete="name" required></label>
+<label for="m-email">Email<input id="m-email" type="email" name="email" autocomplete="email" required></label>
+<label for="m-session">Which Saturday?<select id="m-session" name="session" required><option disabled>Sat 19 December · fully booked</option><option selected>Sat 2 January</option><option>Sat 16 January</option><option>Sat 6 February</option><option>Sat 20 February</option></select></label>
+<label class="check" for="m-car"><input id="m-car" type="checkbox" name="parking_code" value="Yes, coming by car"><span>Coming by car? Tick this box and you'll receive a parking discount code after payment.</span></label>
+<label for="m-note">Anything I should know? (optional)<textarea id="m-note" name="note" rows="3" placeholder="E.g. first time Mysore, an injury, bringing a friend"></textarea></label>
+<input type="hidden" name="access_key" value="47e9439a-64af-417e-86fe-311afa658026"><input type="hidden" name="subject" value="Nieuwe aanmelding: Mysore Living Room"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="btn">Send booking request</button>
+<p class="hint">You'll receive a confirmation and payment link (€12) by email within 48 hours.</p>
+</form>
+</div>
+</div>
+<div class="stack" data-form-thanks role="status" hidden>
+<h2 class="h3">Thank you, your request is in!</h2>
+<p class="text">I've received your booking request for the Mysore Living Room. Within 48 hours you'll receive an email from me with a confirmation, the address and a payment link (€12).</p>
+<p class="hint">Didn't hear from me? Check your spam folder or send a message to fanny.stillmovingyoga@gmail.com.</p>
+</div>
+</div>
+<div class="stack-lg">
+<h2 class="h2">Good <em>to know</em></h2>
+<div class="faq">
+<details><summary>I've never done Ashtanga Mysore style. Can I join the Mysore Living Room sessions?</summary><p>Yes, absolutely! Beginners are very welcome. With a maximum of 8 people, you get lots of personal guidance and attention, which makes it the perfect space to learn Ashtanga Mysore style from the very start, or to dive deeper into your practice. You move at your own pace, and I'll guide you step by step.</p></details>
+<details><summary>What should I bring?</summary><p>Your own mat and comfortable clothes. Coffee, tea and cake are on us.</p></details>
+<details><summary>I have an injury or discomfort. Can I still come?</summary><p>Yes. Mention it in the booking form, so I can support you well.</p></details>
+<details><summary>How do I pay?</summary><p>After booking, you'll receive a confirmation and payment link (€12) by email within 48 hours.</p></details>
+<details><summary>Where is the Mysore Living Room?</summary><p>In Utrecht-Oost (Oudwijk). You'll get the address with your booking confirmation. Coming by car? You'll receive a car parking discount code once your payment is confirmed.</p></details>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-top">
+<span class="footer-id"><span class="footer-brand">Still Moving Yoga</span><span class="footer-kvk">KVK 90897501</span></span>
+<span class="footer-links"><a href="https://www.instagram.com/fanny._.gillet/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>Instagram</a><a href="mailto:fanny.stillmovingyoga@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>fanny.stillmovingyoga@gmail.com</a></span>
+</div>
+<div class="wrap footer-bottom">
+<details>
+<summary>Privacy</summary>
+<p>When you use a form on this website, I receive your name, email address and the details you share, such as your preferred date or anything you'd like me to know about an injury. I use this only to handle your booking or request and to contact you about it. Your details are processed by Web3Forms, the form service that delivers them to my email, and stored in my email. I don't sell or share them. This site uses no tracking cookies. Want your details removed or have a question? <a href="mailto:fanny.stillmovingyoga@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>fanny.stillmovingyoga@gmail.com</a></p>
+
+</details>
+<p class="made">Still Moving Yoga - Created with care</p>
+</div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
