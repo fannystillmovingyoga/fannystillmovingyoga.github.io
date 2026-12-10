@@ -1,0 +1,65 @@
+{
+ "updated": "2026-12-10T21:12+01:00",
+ "classes": [
+  {
+   "start": "2026-12-15T19:15:00+01:00",
+   "style": "Slow Flow",
+   "studio": "De Flow Studio",
+   "lang": "ENG",
+   "address": "Luxemburgpromenade 1, 3541 BC Utrecht, Nederland"
+  },
+  {
+   "start": "2026-12-15T20:30:00+01:00",
+   "style": "Ashtanga",
+   "studio": "De Flow Studio",
+   "lang": "ENG",
+   "address": "Luxemburgpromenade 1, 3541 BC Utrecht, Nederland"
+  },
+  {
+   "start": "2026-12-19T07:30:00+01:00",
+   "style": "Mysore",
+   "studio": "Mysore Living Room",
+   "lang": "",
+   "address": "",
+   "full": true
+  },
+  {
+   "start": "2026-12-29T09:00:00+01:00",
+   "style": "Vinyasa",
+   "studio": "De Flow Studio",
+   "lang": "ENG",
+   "address": "Luxemburgpromenade 1, 3541 BC Utrecht, Nederland"
+  },
+  {
+   "start": "2027-01-02T07:30:00+01:00",
+   "style": "Mysore",
+   "studio": "Mysore Living Room",
+   "lang": "",
+   "address": "",
+   "full": false
+  },
+  {
+   "start": "2027-01-03T09:00:00+01:00",
+   "style": "Vinyasa",
+   "studio": "De Flow Studio",
+   "lang": "ENG",
+   "address": "Luxemburgpromenade 1, 3541 BC Utrecht, Nederland"
+  },
+  {
+   "start": "2027-01-16T07:30:00+01:00",
+   "style": "Mysore",
+   "studio": "Mysore Living Room",
+   "lang": "",
+   "address": "",
+   "full": false
+  },
+  {
+   "start": "2027-02-06T07:30:00+01:00",
+   "style": "Mysore",
+   "studio": "Mysore Living Room",
+   "lang": "",
+   "address": "",
+   "full": false
+  }
+ ]
+}
