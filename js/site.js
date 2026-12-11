@@ -44,6 +44,7 @@
   };
   var colors = { Ashtanga: '#4A3626', Mysore: '#4A3626', Vinyasa: '#7D5F45', 'Slow Flow': '#B39C83', Yin: '#D3C3AE' };
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function ext(href) { return /^https?:\/\//.test(href) ? ' target="_blank" rel="noopener"' : ''; }
   function dot(style) { return '<i class="dot" style="background:' + (colors[style] || '#B39C83') + '"></i>'; }
   function classes(filter) {
     return raw.filter(function (r) {
@@ -58,7 +59,7 @@
   function renderNext() {
     if (!nextList) return;
     nextList.innerHTML = classes('All').slice(0, 6).map(function (c) {
-      return '<a class="next-row" href="' + esc(c.href) + '">' +
+      return '<a class="next-row" href="' + esc(c.href) + '"' + ext(c.href) + '>' +
         '<span class="next-date"><b>' + esc(c.num) + '</b><span>' + esc(c.day) + '</span></span>' +
         '<span class="next-what"><b>' + dot(c.style) + esc(c.style) + '</b><span>' + esc(c.time) + ' · ' + esc(c.place) + '</span></span>' +
         '<span class="next-cta">' + esc(c.cta) + ' →</span></a>';
@@ -77,7 +78,7 @@
         '<span class="s-meta"><span class="s-date">' + esc(c.day + ' ' + c.num + ' ' + c.month) + '</span><span class="s-time">' + esc(c.time) + '</span></span>' +
         '<span class="s-style">' + dot(c.style) + esc(c.style) + '</span>' +
         '<span class="s-place">' + esc(c.place) + '</span>' +
-        '<a class="s-cta" href="' + esc(c.href) + '">' + esc(c.cta) + ' →</a></div>';
+        '<a class="s-cta" href="' + esc(c.href) + '"' + ext(c.href) + '>' + esc(c.cta) + ' →</a></div>';
     }).join('');
     if (empty) empty.hidden = list.length !== 0;
     chips.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-chip') === filter)); });
