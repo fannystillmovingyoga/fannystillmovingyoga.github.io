@@ -43,6 +43,8 @@
     'Mysore Living Room': MYSORE_URL,
     'Kids yoga': 'kids-yoga.html'
   };
+  /* How the place is shown in the schedule (the studio key above still decides the Book link). */
+  var placeNames = { 'Mysore Living Room': 'Home - Utrecht-Oost', 'Kids yoga': 'Home - Utrecht-Oost' };
   var colors = { Ashtanga: '#4A3626', Mysore: '#4A3626', Vinyasa: '#7D5F45', 'Slow Flow': '#B39C83', Yin: '#D3C3AE',
     Peuteryoga: '#C9A27E', Kleuteryoga: '#C9A27E', '(Groot)ouder & Kind yoga': '#C9A27E' };
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -54,7 +56,7 @@
         (filter === 'Kids' && r[5] === 'Kids yoga');
     }).map(function (r) {
       return { day: r[0], num: r[1], month: r[2], time: r[3], style: r[4], href: studios[r[5]],
-        name: r[7] || r[4], place: r[5] + (r[8] ? ' · ' + r[8] : ''),
+        name: r[7] || r[4], place: (placeNames[r[5]] || r[5]) + (r[8] ? ' · ' + r[8] : ''),
         cta: r[6] === 'full' ? 'Fully booked' : 'Book' };
     });
   }
