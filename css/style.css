@@ -139,7 +139,7 @@ h1 em,h2 em,h3 em{color:var(--accent)}
 .kids-art img:nth-child(1){transform:rotate(-4deg)}
 .kids-art img:nth-child(2){height:140px;transform:rotate(3deg)}
 .kids-art img:nth-child(3){height:185px;transform:rotate(4deg)}
-.kids-info{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.kids-info{grid-template-columns:minmax(0,1fr);gap:36px}
 .kids-art-wrap{display:flex;flex-direction:column;gap:40px}
 .kids-art-row2{flex-wrap:wrap;gap:20px 16px}
 .kids-art.kids-art-row2 img{height:105px}
@@ -235,10 +235,10 @@ h1 em,h2 em,h3 em{color:var(--accent)}
   .with-friend img{display:none}
   .kids-title img{height:56px}
   .prices{table-layout:fixed;font-size:15px}
-  .prices th,.prices td{padding:11px 10px}
-  .prices thead th{font-size:19px}
-  .prices tbody th{font-size:11px;letter-spacing:.06em;width:31%}
-  .prices thead td{width:31%}
+  .prices th,.prices td{padding:11px 8px}
+  .prices thead th{font-size:16px;line-height:1.25}
+  .prices tbody th{font-size:11px;letter-spacing:.06em;width:25%}
+  .prices thead td{width:25%}
   .faq summary{font-size:21px}
 }
 .sample[hidden]+.next-more{margin-top:auto}

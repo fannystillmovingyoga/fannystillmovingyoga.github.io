@@ -44,7 +44,7 @@
     'Kids yoga': 'kids-yoga.html'
   };
   var colors = { Ashtanga: '#4A3626', Mysore: '#4A3626', Vinyasa: '#7D5F45', 'Slow Flow': '#B39C83', Yin: '#D3C3AE',
-    Peuteryoga: '#C9A27E', Kleuteryoga: '#C9A27E' };
+    Peuteryoga: '#C9A27E', Kleuteryoga: '#C9A27E', '(Groot)ouder & Kind yoga': '#C9A27E' };
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function ext(href) { return /^https?:\/\//.test(href) ? ' target="_blank" rel="noopener"' : ''; }
   function dot(style) { return '<i class="dot" style="background:' + (colors[style] || '#B39C83') + '"></i>'; }
