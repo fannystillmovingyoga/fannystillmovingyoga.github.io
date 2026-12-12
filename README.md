@@ -39,8 +39,10 @@ The header, menu and footer are repeated in each page. When you change one, chan
   `data/manual-classes.json` (`start`, `title`, `style` for the colour and filter,
   `studio`, optional `room`). The hourly sync merges them into `data/schedule.json`;
   add them there too so they show up right away.
-- **Kids yoga dates**: in `kids-yoga.html`, the "Komende lessen" rows and the matching
-  options in the form ("Waarvoor wil je je aanmelden?").
+- **Kids yoga dates**, in three places that must match:
+  - `data/kids.json` (shown in "Next up" and the class schedule, under the Kids filter)
+  - `kids-yoga.html`, the "Komende lessen" rows and the matching options in the form
+    ("Waarvoor wil je je aanmelden?").
 
 ## Forms
 

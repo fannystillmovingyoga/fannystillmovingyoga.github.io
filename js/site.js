@@ -40,15 +40,18 @@
     'Yogapoint': 'https://yogapoint.nl/lesrooster/oudegracht-utrecht/',
     'De Flow Studio': 'https://deflowstudio.nl/lesrooster/',
     'Yoga Moves': 'https://www.yogamoves.nl/schedule1',
-    'Mysore Living Room': MYSORE_URL
+    'Mysore Living Room': MYSORE_URL,
+    'Kids yoga': 'kids-yoga.html'
   };
-  var colors = { Ashtanga: '#4A3626', Mysore: '#4A3626', Vinyasa: '#7D5F45', 'Slow Flow': '#B39C83', Yin: '#D3C3AE' };
+  var colors = { Ashtanga: '#4A3626', Mysore: '#4A3626', Vinyasa: '#7D5F45', 'Slow Flow': '#B39C83', Yin: '#D3C3AE',
+    Peuteryoga: '#C9A27E', Kleuteryoga: '#C9A27E' };
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function ext(href) { return /^https?:\/\//.test(href) ? ' target="_blank" rel="noopener"' : ''; }
   function dot(style) { return '<i class="dot" style="background:' + (colors[style] || '#B39C83') + '"></i>'; }
   function classes(filter) {
     return raw.filter(function (r) {
-      return filter === 'All' || r[4] === filter || (filter === 'Ashtanga' && r[4] === 'Mysore');
+      return filter === 'All' || r[4] === filter || (filter === 'Ashtanga' && r[4] === 'Mysore') ||
+        (filter === 'Kids' && r[5] === 'Kids yoga');
     }).map(function (r) {
       return { day: r[0], num: r[1], month: r[2], time: r[3], style: r[4], href: studios[r[5]],
         name: r[7] || r[4], place: r[5] + (r[8] ? ' · ' + r[8] : ''),

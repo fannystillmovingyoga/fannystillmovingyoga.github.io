@@ -7,7 +7,8 @@ BSPORT_ICS_URLS (one link per line, one per studio) and never stored in the site
 
 Only group classes reach the website: an event is kept when its description
 names one of the known studios below. Anything else (for example a private
-appointment) is left out. Mysore Living Room dates come from data/mysore.json.
+appointment) is left out. Mysore Living Room dates come from data/mysore.json,
+kids yoga (Peuteryoga / Kleuteryoga) dates from data/kids.json.
 Classes that bsport does not sync (yet) are added by hand in
 data/manual-classes.json; a bsport class at the same time and studio wins.
 """
@@ -98,6 +99,13 @@ def main():
             start = datetime.fromisoformat(m["start"]).replace(tzinfo=AMS)
             if now <= start <= horizon:
                 found.append({"start": start.isoformat(), "style": "Mysore", "studio": "Mysore Living Room",
+                              "lang": "", "address": "", "full": bool(m.get("full"))})
+    kids_file = os.path.join(ROOT, "data", "kids.json")
+    if os.path.exists(kids_file):
+        for m in json.load(open(kids_file, encoding="utf-8")):
+            start = datetime.fromisoformat(m["start"]).replace(tzinfo=AMS)
+            if now <= start <= horizon:
+                found.append({"start": start.isoformat(), "style": m["type"], "studio": "Kids yoga",
                               "lang": "", "address": "", "full": bool(m.get("full"))})
     manual_file = os.path.join(ROOT, "data", "manual-classes.json")
     if os.path.exists(manual_file):
