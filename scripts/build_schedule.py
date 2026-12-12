@@ -8,6 +8,8 @@ BSPORT_ICS_URLS (one link per line, one per studio) and never stored in the site
 Only group classes reach the website: an event is kept when its description
 names one of the known studios below. Anything else (for example a private
 appointment) is left out. Mysore Living Room dates come from data/mysore.json.
+Classes that bsport does not sync (yet) are added by hand in
+data/manual-classes.json; a bsport class at the same time and studio wins.
 """
 import json, os, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -97,6 +99,18 @@ def main():
             if now <= start <= horizon:
                 found.append({"start": start.isoformat(), "style": "Mysore", "studio": "Mysore Living Room",
                               "lang": "", "address": "", "full": bool(m.get("full"))})
+    manual_file = os.path.join(ROOT, "data", "manual-classes.json")
+    if os.path.exists(manual_file):
+        for m in json.load(open(manual_file, encoding="utf-8")):
+            start = datetime.fromisoformat(m["start"]).replace(tzinfo=AMS)
+            if now <= start <= horizon and (start.isoformat(), m["studio"]) not in seen:
+                seen.add((start.isoformat(), m["studio"]))
+                c = {"start": start.isoformat(), "style": m["style"], "studio": m["studio"],
+                     "lang": m.get("lang", ""), "address": m.get("address", "")}
+                for key in ("title", "room"):
+                    if m.get(key):
+                        c[key] = m[key]
+                found.append(c)
     found.sort(key=lambda c: c["start"])
     out_file = os.path.join(ROOT, "data", "schedule.json")
     if os.path.exists(out_file):

@@ -35,6 +35,10 @@ The header, menu and footer are repeated in each page. When you change one, chan
 - **Mysore Living Room dates**, in two places that must match:
   - `data/mysore.json` (shown in "Next up" and the schedule)
   - `mysore-living-room.html`, the "Which Saturday?" list in the booking form
+- **Studio classes that bsport does not sync** (for now Yogapoint): add them to
+  `data/manual-classes.json` (`start`, `title`, `style` for the colour and filter,
+  `studio`, optional `room`). The hourly sync merges them into `data/schedule.json`;
+  add them there too so they show up right away.
 - **Kids yoga dates**: in `kids-yoga.html`, the "Komende lessen" rows and the matching
   options in the form ("Waarvoor wil je je aanmelden?").
 

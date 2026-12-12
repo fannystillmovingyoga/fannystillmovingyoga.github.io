@@ -50,7 +50,8 @@
     return raw.filter(function (r) {
       return filter === 'All' || r[4] === filter || (filter === 'Ashtanga' && r[4] === 'Mysore');
     }).map(function (r) {
-      return { day: r[0], num: r[1], month: r[2], time: r[3], style: r[4], place: r[5], href: studios[r[5]],
+      return { day: r[0], num: r[1], month: r[2], time: r[3], style: r[4], href: studios[r[5]],
+        name: r[7] || r[4], place: r[5] + (r[8] ? ' · ' + r[8] : ''),
         cta: r[6] === 'full' ? 'Fully booked' : 'Book' };
     });
   }
@@ -61,7 +62,7 @@
     nextList.innerHTML = classes('All').slice(0, 6).map(function (c) {
       return '<a class="next-row" href="' + esc(c.href) + '"' + ext(c.href) + '>' +
         '<span class="next-date"><b>' + esc(c.num) + '</b><span>' + esc(c.day) + '</span></span>' +
-        '<span class="next-what"><b>' + dot(c.style) + esc(c.style) + '</b><span>' + esc(c.time) + ' · ' + esc(c.place) + '</span></span>' +
+        '<span class="next-what"><b>' + dot(c.style) + esc(c.name) + '</b><span>' + esc(c.time) + ' · ' + esc(c.place) + '</span></span>' +
         '<span class="next-cta">' + esc(c.cta) + ' →</span></a>';
     }).join('');
   }
@@ -76,7 +77,7 @@
     allList.innerHTML = list.map(function (c) {
       return '<div class="sched-row">' +
         '<span class="s-meta"><span class="s-date">' + esc(c.day + ' ' + c.num + ' ' + c.month) + '</span><span class="s-time">' + esc(c.time) + '</span></span>' +
-        '<span class="s-style">' + dot(c.style) + esc(c.style) + '</span>' +
+        '<span class="s-style">' + dot(c.style) + esc(c.name) + '</span>' +
         '<span class="s-place">' + esc(c.place) + '</span>' +
         '<a class="s-cta" href="' + esc(c.href) + '"' + ext(c.href) + '>' + esc(c.cta) + ' →</a></div>';
     }).join('');
@@ -100,7 +101,7 @@
         // c.start is already in Amsterdam time: read the parts straight from the string.
         var d = c.start.slice(0, 10).split('-'), t = c.start.slice(11, 16);
         var wd = DAYS[new Date(Date.UTC(+d[0], +d[1] - 1, +d[2])).getUTCDay()];
-        return [wd, d[2], MONTHS[+d[1] - 1], t, c.style, c.studio, c.full ? 'full' : ''];
+        return [wd, d[2], MONTHS[+d[1] - 1], t, c.style, c.studio, c.full ? 'full' : '', c.title || '', c.room || ''];
       });
       [].slice.call(doc.querySelectorAll('.sample')).forEach(function (el) { el.hidden = true; });
       renderNext();
