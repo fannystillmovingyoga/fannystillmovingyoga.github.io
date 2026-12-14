@@ -167,3 +167,71 @@
     go();
   }
 })();
+
+/* ---------- Google Analytics, only after consent ----------
+   GA (G-0M5D8HZVVH) loads only after a visitor clicks Accept.
+   The choice is kept in localStorage ('sm-consent' = 'yes' or 'no').
+   Any element with data-cookie-settings reopens the banner. */
+(function () {
+  var GA_ID = 'G-0M5D8HZVVH';
+  var KEY = 'sm-consent';
+  var nl = !!document.querySelector('main[lang="nl"]');
+  var t = nl ? {
+    text: 'Mag ik met cookies van Google Analytics bijhouden hoe deze website wordt bezocht? Zo zie ik welke pagina\'s nuttig zijn. Je kunt je keuze altijd wijzigen onderaan de pagina.',
+    yes: 'Accepteren', no: 'Weigeren', label: 'Cookies'
+  } : {
+    text: 'May I use Google Analytics cookies to see how this website is visited? It helps me know which pages are useful. You can change your choice anytime at the bottom of the page.',
+    yes: 'Accept', no: 'Reject', label: 'Cookies'
+  };
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var loaded = false;
+  function loadGA() {
+    if (loaded) return; loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  function clearGA() {
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (/^_ga/.test(n)) {
+        var host = location.hostname.replace(/^www\./, '');
+        ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      }
+    });
+  }
+  var bar;
+  function show() {
+    if (bar) { bar.hidden = false; return; }
+    bar = document.createElement('div');
+    bar.className = 'consent';
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-label', t.label);
+    bar.innerHTML = '<p></p><div class="consent-actions"><button type="button" class="btn btn-ghost" data-c="no"></button><button type="button" class="btn btn-ghost" data-c="yes"></button></div>';
+    bar.querySelector('p').textContent = t.text;
+    bar.querySelector('[data-c="no"]').textContent = t.no;
+    bar.querySelector('[data-c="yes"]').textContent = t.yes;
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-c]'); if (!b) return;
+      var v = b.getAttribute('data-c');
+      var before = get();
+      set(v); bar.hidden = true;
+      if (v === 'yes') loadGA();
+      else { clearGA(); if (before === 'yes') location.reload(); }
+    });
+    document.body.appendChild(bar);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-cookie-settings]')) { e.preventDefault(); show(); }
+  });
+  var c = get();
+  if (c === 'yes') loadGA();
+  else if (c !== 'no') show();
+})();

@@ -259,3 +259,10 @@ h1 em,h2 em,h3 em{color:var(--accent)}
 .ig-link svg{flex:none}
 .prices .note-mark{color:inherit;text-decoration:none;margin-left:2px}
 .price-note{font-size:14px;color:var(--muted);margin-top:10px}
+/* Cookie consent banner */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line-strong);border-radius:14px;box-shadow:0 8px 30px rgba(43,36,32,.18);padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.consent p{margin:0;flex:1 1 320px;font-size:15px;color:var(--text)}
+.consent-actions{display:flex;gap:10px}
+.consent .btn{min-height:40px;padding:9px 22px}
+.consent[hidden]{display:none}
+.cookie-link{background:none;border:0;padding:0;font:inherit;color:#E2C9A8;text-decoration:underline;cursor:pointer}
