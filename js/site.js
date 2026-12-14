@@ -169,11 +169,11 @@
 })();
 
 /* ---------- Google Analytics, only after consent ----------
-   GA (G-0M5D8HZVVH) loads only after a visitor clicks Accept.
+   GA (G-E5F032SEFM) loads only after a visitor clicks Accept.
    The choice is kept in localStorage ('sm-consent' = 'yes' or 'no').
    Any element with data-cookie-settings reopens the banner. */
 (function () {
-  var GA_ID = 'G-0M5D8HZVVH';
+  var GA_ID = 'G-E5F032SEFM';
   var KEY = 'sm-consent';
   var nl = !!document.querySelector('main[lang="nl"]');
   var t = nl ? {
