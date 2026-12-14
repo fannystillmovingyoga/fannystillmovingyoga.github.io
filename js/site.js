@@ -44,7 +44,7 @@
     'Kids yoga': 'kids-yoga.html'
   };
   /* How the place is shown in the schedule (the studio key above still decides the Book link). */
-  var placeNames = { 'Mysore Living Room': 'Home - Utrecht-Oost', 'Kids yoga': 'Home - Utrecht-Oost' };
+  var placeNames = { 'Mysore Living Room': 'Home', 'Kids yoga': 'Home' };
   var colors = { Ashtanga: '#4A3626', Mysore: '#4A3626', Vinyasa: '#7D5F45', 'Slow Flow': '#B39C83', Yin: '#D3C3AE',
     Peuteryoga: '#C9A27E', Kleuteryoga: '#C9A27E', '(Groot)ouder & Kind yoga': '#C9A27E' };
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
