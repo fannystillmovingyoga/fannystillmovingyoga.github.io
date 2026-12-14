@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T21:12+01:00",
+ "updated": "2026-12-14T16:40+01:00",
  "classes": [
   {
    "start": "2026-12-15T19:15:00+01:00",
@@ -67,6 +67,13 @@
    "style": "Vinyasa",
    "studio": "De Flow Studio",
    "lang": "ENG",
+   "address": "Luxemburgpromenade 1, 3541 BC Utrecht, Nederland"
+  },
+  {
+   "start": "2027-01-03T10:15:00+01:00",
+   "style": "Yin",
+   "studio": "De Flow Studio",
+   "lang": "NL",
    "address": "Luxemburgpromenade 1, 3541 BC Utrecht, Nederland"
   },
   {
