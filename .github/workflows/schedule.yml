@@ -1,10 +1,10 @@
-# Updates data/schedule.json from Fanny's bsport calendars about once an hour.
+# Updates data/schedule.json from Fanny's bsport calendars every 30 minutes.
 # Needs the repository secret BSPORT_ICS_URLS (Settings > Secrets and variables > Actions):
 # the private bsport "Sync calendar" links, one per line, one per studio.
 name: Update class schedule
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 permissions:
   contents: write

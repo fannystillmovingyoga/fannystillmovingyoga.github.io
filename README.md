@@ -25,7 +25,7 @@ Edit the HTML/CSS directly and refresh the browser. Pushing to `main` publishes 
 | `css/style.css` | All styling (shared by every page) |
 | `js/site.js` | Menu, schedule and forms (shared by every page) |
 | `data/` | `schedule.json` (built automatically) and `mysore.json` |
-| `scripts/`, `.github/` | Hourly bsport schedule update on GitHub Actions |
+| `scripts/`, `.github/` | Half-hourly bsport schedule update on GitHub Actions |
 | `img/` | Photos and illustrations |
 
 The header, menu and footer are repeated in each page. When you change one, change it in all six pages.
@@ -37,7 +37,7 @@ The header, menu and footer are repeated in each page. When you change one, chan
   - `mysore-living-room.html`, the "Which Saturday?" list in the booking form
 - **Studio classes that bsport does not sync** (for now Yogapoint): add them to
   `data/manual-classes.json` (`start`, `title`, `style` for the colour and filter,
-  `studio`, optional `room`). The hourly sync merges them into `data/schedule.json`;
+  `studio`, optional `room`). The sync (every 30 minutes) merges them into `data/schedule.json`;
   add them there too so they show up right away.
 - **Kids yoga dates**, in three places that must match:
   - `data/kids.json` (shown in "Next up" and the class schedule, under the Kids filter)
@@ -55,7 +55,7 @@ Web3Forms access keys are meant to be public, so committing them is fine.
 
 `scripts/build_schedule.py` reads Fanny's private bsport "Sync calendar" links and writes
 `data/schedule.json` (next 60 days, group classes only). `.github/workflows/schedule.yml`
-runs it every hour and commits the file only when the classes change.
+runs it every 30 minutes and commits the file only when the classes change.
 
 Setup: add the repository secret **`BSPORT_ICS_URLS`** (Settings → Secrets and variables → Actions)
 with the bsport links, one per line (one per studio). **Never commit these links.**
