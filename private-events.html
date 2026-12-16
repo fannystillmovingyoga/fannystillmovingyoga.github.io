@@ -57,12 +57,12 @@
 </div>
 <div class="form-card">
 <div data-form-wrap>
-<form class="form" data-form>
-<label for="p-name">Name<input id="p-name" type="text" name="name" autocomplete="name" required></label>
-<label for="p-email">Email<input id="p-email" type="email" name="email" autocomplete="email" required></label>
-<label for="p-type">What are you planning?<select id="p-type" name="type"><option>Private class</option><option>Workshop</option><option>Corporate session</option><option>Event</option></select></label>
-<label for="p-details">Where and when?<textarea id="p-details" name="details" rows="3"></textarea></label>
-<input type="hidden" name="access_key" value="2a45dc7f-00df-4640-9153-99e6f814c96d"><input type="hidden" name="from_name" value="New Web3Forms Aanmeldingsformulier"><input type="hidden" name="subject" value="Nieuwe aanvraag: Private &amp; Events"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<form class="form" data-form data-subject="Request {type} · {name}">
+<label for="p-name">Name<input id="p-name" type="text" name="name" data-label="Name" data-order="2" autocomplete="name" required></label>
+<label for="p-email">Email<input id="p-email" type="email" name="email" data-label="Email" data-order="3" autocomplete="email" required></label>
+<label for="p-type">What are you planning?<select id="p-type" name="type" data-label="Request" data-order="1"><option>Private class</option><option>Workshop</option><option>Corporate session</option><option>Event</option></select></label>
+<label for="p-details">Where and when?<textarea id="p-details" name="details" data-label="Where and when" data-order="4" rows="3"></textarea></label>
+<input type="hidden" name="access_key" value="2a45dc7f-00df-4640-9153-99e6f814c96d"><input type="hidden" name="from_name" value="Still Moving Yoga"><input type="hidden" name="subject" value="Request Private &amp; Events"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button type="submit" class="btn">Send request</button>
 </form>
 </div>
@@ -90,6 +90,6 @@
 </div>
 </footer>
 
-<script src="js/site.js?v=20261214b"></script>
+<script src="js/site.js?v=20261216a"></script>
 </body>
 </html>

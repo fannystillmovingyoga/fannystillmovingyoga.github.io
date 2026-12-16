@@ -118,6 +118,29 @@
   /* ---------- Forms (Web3Forms) ----------
      Until YOUR_WEB3FORMS_ACCESS_KEY is replaced in the three form pages,
      a form only shows its thank-you message and sends NOTHING. */
+  /* What Web3Forms receives, and so how the notification email looks:
+     - each field with data-label is sent under that label (e.g. "Les", "Kind"),
+       in data-order order, and empty optional fields are left out;
+     - data-subject on the <form> fills in {fieldname} with the chosen values;
+     - replyto is the visitor's email, so "Reply" in Gmail goes to them. */
+  function payload(form) {
+    var data = {}, labelled = [], subject = form.getAttribute('data-subject');
+    [].slice.call(form.elements).forEach(function (el, i) {
+      if (!el.name || el.disabled || el.type === 'submit') return;
+      if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+      var label = el.getAttribute('data-label');
+      if (label) {
+        if (el.type === 'email') data.replyto = el.value.trim();
+        labelled.push({ label: label, value: el.value.trim(), order: +el.getAttribute('data-order') || 100 + i });
+      } else data[el.name] = el.value;
+      if (subject) subject = subject.split('{' + el.name + '}').join(el.value.trim());
+    });
+    if (subject) data.subject = subject.replace(/\{[^}]*\}/g, '').replace(/( · )+$/, '').trim();
+    labelled.sort(function (a, b) { return a.order - b.order; }).forEach(function (f) {
+      if (f.value) data[f.label] = f.value;
+    });
+    return data;
+  }
   [].slice.call(doc.querySelectorAll('form[data-form]')).forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -131,7 +154,7 @@
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        body: JSON.stringify(payload(form))
       }).then(function (r) {
         if (r.status !== 200) throw new Error('status ' + r.status);
         form.reset(); done();

@@ -146,14 +146,14 @@
 <h2 class="h3">Aanmelden of meer info</h2>
 <p class="hint">Vul het formulier in, dan neem ik binnen 48 uur contact met je op.</p>
 </div>
-<form class="form" data-form>
-<label for="k-parent">Jouw naam<input id="k-parent" type="text" name="parent" autocomplete="name" required></label>
-<label for="k-email">E-mail<input id="k-email" type="email" name="email" autocomplete="email" required></label>
-<label for="k-child">Naam en leeftijd van je kind<input id="k-child" type="text" name="child" placeholder="Bijv. Lotte, 3 jaar" required></label>
-<label for="k-type">Waarvoor wil je je aanmelden?<select id="k-type" name="type" required><option>Peuteryoga · za 19 december, 11:00-11:30</option><option>Kleuteryoga · za 16 januari, 10:45-11:30</option><option>Peuteryoga · za 23 januari, 09:30-10:00</option><option>(Groot)ouder &amp; Kind yoga · za 23 januari, 10:20-11:00</option><option>(Groot)ouder &amp; Kind yoga · za 6 februari, 11:00-11:40</option><option>Peuteryoga · za 13 februari, 09:30-10:00</option><option>Kleuteryoga · za 13 februari, 10:15-11:00</option><option>Peuteryoga, andere datum of locatie (in overleg)</option><option>Kleuteryoga, andere datum of locatie (in overleg)</option><option>(Groot)ouder &amp; Kind yoga, andere datum of locatie (in overleg)</option><option>Kinderfeestje</option><option>Ik heb eerst een vraag</option></select></label>
-<label for="k-where">Waar?<select id="k-where" name="where"><option>Bij Fanny thuis (Utrecht-Oost)</option><option>Bij jullie thuis of op een andere locatie</option></select></label>
-<label for="k-note">Vraag of opmerking (optioneel)<textarea id="k-note" name="note" rows="3" placeholder="Bijv. voorkeursdag, een vraag of iets wat ik moet weten over je kind"></textarea></label>
-<input type="hidden" name="access_key" value="f4891f4d-d8f4-4717-ac12-7aaa4b41f040"><input type="hidden" name="from_name" value="New Web3Forms Aanmeldingsformulier"><input type="hidden" name="subject" value="Nieuwe aanmelding: Peuter- &amp; Kleuteryoga"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<form class="form" data-form data-subject="Aanmelding {type} · {child}">
+<label for="k-parent">Jouw naam<input id="k-parent" type="text" name="parent" data-label="Ouder" data-order="4" autocomplete="name" required></label>
+<label for="k-email">E-mail<input id="k-email" type="email" name="email" data-label="E-mail" data-order="5" autocomplete="email" required></label>
+<label for="k-child">Naam en leeftijd van je kind<input id="k-child" type="text" name="child" data-label="Kind" data-order="3" placeholder="Bijv. Lotte, 3 jaar" required></label>
+<label for="k-type">Waarvoor wil je je aanmelden?<select id="k-type" name="type" data-label="Les" data-order="1" required><option>Peuteryoga · za 19 december, 11:00-11:30</option><option>Kleuteryoga · za 16 januari, 10:45-11:30</option><option>Peuteryoga · za 23 januari, 09:30-10:00</option><option>(Groot)ouder &amp; Kind yoga · za 23 januari, 10:20-11:00</option><option>(Groot)ouder &amp; Kind yoga · za 6 februari, 11:00-11:40</option><option>Peuteryoga · za 13 februari, 09:30-10:00</option><option>Kleuteryoga · za 13 februari, 10:15-11:00</option><option>Peuteryoga, andere datum of locatie (in overleg)</option><option>Kleuteryoga, andere datum of locatie (in overleg)</option><option>(Groot)ouder &amp; Kind yoga, andere datum of locatie (in overleg)</option><option>Kinderfeestje</option><option>Ik heb eerst een vraag</option></select></label>
+<label for="k-where">Waar?<select id="k-where" name="where" data-label="Locatie" data-order="2"><option>Bij Fanny thuis (Utrecht-Oost)</option><option>Bij jullie thuis of op een andere locatie</option></select></label>
+<label for="k-note">Vraag of opmerking (optioneel)<textarea id="k-note" name="note" data-label="Opmerking" data-order="6" rows="3" placeholder="Bijv. voorkeursdag, een vraag of iets wat ik moet weten over je kind"></textarea></label>
+<input type="hidden" name="access_key" value="f4891f4d-d8f4-4717-ac12-7aaa4b41f040"><input type="hidden" name="from_name" value="Still Moving Yoga"><input type="hidden" name="subject" value="Aanmelding Peuter- &amp; Kleuteryoga"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button type="submit" class="btn">Versturen</button>
 <p class="hint">Binnen 48 uur ontvang je van mij meer info, en een betaallink wanneer je een les reserveert.</p>
 </form>
@@ -196,7 +196,7 @@
 </div>
 </footer>
 
-<script src="js/site.js?v=20261214b"></script>
+<script src="js/site.js?v=20261216a"></script>
 <script>
 { /* "Reserveer" next to a date: pick that lesson in the form */
   const sel = document.getElementById('k-type');
