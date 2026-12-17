@@ -105,8 +105,11 @@ def main():
         for m in json.load(open(kids_file, encoding="utf-8")):
             start = datetime.fromisoformat(m["start"]).replace(tzinfo=AMS)
             if now <= start <= horizon:
-                found.append({"start": start.isoformat(), "style": m["type"], "studio": "Kids yoga",
-                              "lang": "", "address": "", "full": bool(m.get("full"))})
+                c = {"start": start.isoformat(), "style": m["type"], "studio": "Kids yoga",
+                     "lang": "", "address": "", "full": bool(m.get("full"))}
+                if m.get("note"):
+                    c["note"] = m["note"]
+                found.append(c)
     manual_file = os.path.join(ROOT, "data", "manual-classes.json")
     if os.path.exists(manual_file):
         for m in json.load(open(manual_file, encoding="utf-8")):
@@ -115,7 +118,7 @@ def main():
                 seen.add((start.isoformat(), m["studio"]))
                 c = {"start": start.isoformat(), "style": m["style"], "studio": m["studio"],
                      "lang": m.get("lang", ""), "address": m.get("address", "")}
-                for key in ("title", "room", "url"):
+                for key in ("title", "room", "url", "note"):
                     if m.get(key):
                         c[key] = m[key]
                 found.append(c)
