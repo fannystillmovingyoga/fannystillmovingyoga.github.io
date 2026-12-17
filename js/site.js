@@ -56,7 +56,7 @@
       return filter === 'All' || r[4] === filter || (filter === 'Ashtanga' && r[4] === 'Mysore') ||
         (filter === 'Kids' && r[5] === 'Kids yoga');
     }).map(function (r) {
-      return { day: r[0], num: r[1], month: r[2], time: r[3], style: r[4], href: studios[r[5]],
+      return { day: r[0], num: r[1], month: r[2], time: r[3], style: r[4], href: r[9] || studios[r[5]] || '#',
         name: r[7] || r[4], place: (placeNames[r[5]] || r[5]) + (r[8] ? ' · ' + r[8] : ''),
         cta: r[6] === 'full' ? 'Fully booked' : 'Book' };
     });
@@ -107,7 +107,7 @@
         // c.start is already in Amsterdam time: read the parts straight from the string.
         var d = c.start.slice(0, 10).split('-'), t = c.start.slice(11, 16);
         var wd = DAYS[new Date(Date.UTC(+d[0], +d[1] - 1, +d[2])).getUTCDay()];
-        return [wd, d[2], MONTHS[+d[1] - 1], t, c.style, c.studio, c.full ? 'full' : '', c.title || '', c.room || ''];
+        return [wd, d[2], MONTHS[+d[1] - 1], t, c.style, c.studio, c.full ? 'full' : '', c.title || '', c.room || '', c.url || ''];
       });
       [].slice.call(doc.querySelectorAll('.sample')).forEach(function (el) { el.hidden = true; });
       renderNext();

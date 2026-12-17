@@ -115,7 +115,7 @@ def main():
                 seen.add((start.isoformat(), m["studio"]))
                 c = {"start": start.isoformat(), "style": m["style"], "studio": m["studio"],
                      "lang": m.get("lang", ""), "address": m.get("address", "")}
-                for key in ("title", "room"):
+                for key in ("title", "room", "url"):
                     if m.get(key):
                         c[key] = m[key]
                 found.append(c)
