@@ -41,7 +41,8 @@
     'De Flow Studio': 'https://deflowstudio.nl/lesrooster/',
     'Yoga Moves': 'https://www.yogamoves.nl/schedule1',
     'Mysore Living Room': MYSORE_URL,
-    'Kids yoga': 'kids-yoga.html'
+    'Kids yoga': 'kids-yoga.html',
+    'Bluebirds West': 'https://blue-birds.nl/schedule/'
   };
   /* How the place is shown in the schedule (the studio key above still decides the Book link). */
   var placeNames = { 'Mysore Living Room': 'Home', 'Kids yoga': 'Home' };
