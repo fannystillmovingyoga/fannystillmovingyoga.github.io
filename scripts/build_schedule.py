@@ -98,8 +98,11 @@ def main():
         for m in json.load(open(mysore_file, encoding="utf-8")):
             start = datetime.fromisoformat(m["start"]).replace(tzinfo=AMS)
             if now <= start <= horizon:
-                found.append({"start": start.isoformat(), "style": "Mysore", "studio": "Mysore Living Room",
-                              "lang": "", "address": "", "full": bool(m.get("full"))})
+                c = {"start": start.isoformat(), "style": "Mysore", "studio": "Mysore Living Room",
+                     "lang": "", "address": "", "full": bool(m.get("full"))}
+                if m.get("note"):
+                    c["note"] = m["note"]
+                found.append(c)
     kids_file = os.path.join(ROOT, "data", "kids.json")
     if os.path.exists(kids_file):
         for m in json.load(open(kids_file, encoding="utf-8")):
