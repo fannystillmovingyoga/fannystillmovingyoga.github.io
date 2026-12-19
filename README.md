@@ -34,7 +34,7 @@ The header, menu and footer are repeated in each page. When you change one, chan
 
 - **Mysore Living Room dates**, in two places that must match:
   - `data/mysore.json` (shown in "Next up" and the schedule). Add `"full": true` for a
-    full session, or a `"note"` such as `"Only 3 spots left"`, shown before "Book".
+    full session, or a `"note"` such as `"3 spots left"`, shown before "Book".
   - `mysore-living-room.html`, the "Which Saturday?" list in the booking form
 - **Studio classes that bsport does not sync** (for now Yogapoint): add them to
   `data/manual-classes.json` (`start`, `title`, `style` for the colour and filter,
