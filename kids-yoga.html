@@ -77,7 +77,9 @@
 <div class="wrap stack">
 <h2 class="h2">Komende <em>lessen</em></h2>
 <p class="text">Bij ons thuis in Utrecht-Oost (Oudwijk). Het adres ontvang je na je aanmelding.</p>
-<!-- Upcoming kids sessions: update these rows and the matching options in the form below. -->
+<!-- Upcoming kids sessions: update these rows and the matching options in the form below.
+     A lesson (row + form option) disappears automatically 1 hour after its end time (Dutch time),
+     read from the "za 19 dec" date and "11:00-11:30" time, so past lessons never need removing by hand. -->
 <div class="kids-dates">
 <div class="sched-row"><span class="s-meta"><span class="s-date">za 19 dec</span><span class="s-time">11:00-11:30</span></span><span class="s-style">Peuteryoga</span><span class="s-place">2-4 jaar · bij ons thuis, Utrecht-Oost</span><a class="s-cta" href="#aanmelden" data-kids-pick="Peuteryoga · za 19 december, 11:00-11:30">Nog 1 plek · Reserveer →</a></div>
 <div class="sched-row"><span class="s-meta"><span class="s-date">za 16 jan</span><span class="s-time">10:45-11:30</span></span><span class="s-style">Kleuteryoga</span><span class="s-place">4-6 jaar · bij ons thuis, Utrecht-Oost</span><a class="s-cta" href="#aanmelden" data-kids-pick="Kleuteryoga · za 16 januari, 10:45-11:30">Reserveer →</a></div>
@@ -87,6 +89,7 @@
 <div class="sched-row"><span class="s-meta"><span class="s-date">za 13 feb</span><span class="s-time">09:30-10:00</span></span><span class="s-style">Peuteryoga</span><span class="s-place">2-4 jaar · bij ons thuis, Utrecht-Oost</span><a class="s-cta" href="#aanmelden" data-kids-pick="Peuteryoga · za 13 februari, 09:30-10:00">Reserveer →</a></div>
 <div class="sched-row"><span class="s-meta"><span class="s-date">za 13 feb</span><span class="s-time">10:15-11:00</span></span><span class="s-style">Kleuteryoga</span><span class="s-place">4-6 jaar · bij ons thuis, Utrecht-Oost</span><a class="s-cta" href="#aanmelden" data-kids-pick="Kleuteryoga · za 13 februari, 10:15-11:00">Reserveer →</a></div>
 </div>
+<p class="text" data-kids-none hidden>Er staan op dit moment geen nieuwe lessen gepland. Wil je op de hoogte blijven of een andere datum voorstellen? Laat het me weten via <a href="#aanmelden">het formulier</a>.</p>
 </div>
 </section>
 
@@ -201,6 +204,37 @@
 { /* "Reserveer" next to a date: pick that lesson in the form */
   const sel = document.getElementById('k-type');
   document.querySelectorAll('[data-kids-pick]').forEach(a => a.addEventListener('click', () => { if (sel) sel.value = a.dataset.kidsPick; }));
+}
+{ /* Remove a lesson (its row and its form option) 1 hour after it ends, in Dutch time */
+  const MONTHS = {jan:1, feb:2, mrt:3, maa:3, apr:4, mei:5, jun:6, jul:7, aug:8, sep:9, okt:10, nov:11, dec:12};
+  const nowNL = () => { /* current wall-clock time in Amsterdam, as a comparable number */
+    const p = {};
+    new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Amsterdam', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'})
+      .formatToParts(new Date()).forEach(x => { p[x.type] = +x.value; });
+    return {t: Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute), year: p.year, month: p.month};
+  };
+  const prune = () => {
+    const now = nowNL(), sel = document.getElementById('k-type');
+    document.querySelectorAll('.kids-dates .sched-row').forEach(row => {
+      const d = (row.querySelector('.s-date') || {}).textContent || '';
+      const t = (row.querySelector('.s-time') || {}).textContent || '';
+      const dm = d.match(/(\d{1,2})\s+([a-z]{3})/i), tm = t.match(/(\d{1,2})[:.](\d{2})\s*$/);
+      const month = dm && MONTHS[dm[2].toLowerCase()];
+      if (!month || !tm) return; /* unreadable date: leave the row alone */
+      let year = now.year; /* the date has no year: pick the one closest to today */
+      if (month < now.month - 6) year++; else if (month > now.month + 6) year--;
+      const end = Date.UTC(year, month - 1, +dm[1], +tm[1], +tm[2]);
+      if (now.t >= end + 60 * 60 * 1000) {
+        const pick = (row.querySelector('[data-kids-pick]') || {dataset: {}}).dataset.kidsPick;
+        if (sel && pick) [...sel.options].forEach(o => { if (o.text === pick) o.remove(); });
+        row.remove();
+      }
+    });
+    const none = document.querySelector('[data-kids-none]');
+    if (none) none.hidden = !!document.querySelector('.kids-dates .sched-row');
+  };
+  prune();
+  setInterval(prune, 60 * 1000); /* also while the page stays open */
 }
 </script>
 
