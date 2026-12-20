@@ -97,7 +97,7 @@ def main():
     if os.path.exists(mysore_file):
         for m in json.load(open(mysore_file, encoding="utf-8")):
             start = datetime.fromisoformat(m["start"]).replace(tzinfo=AMS)
-            if now <= start <= horizon:
+            if now <= start:  # every planned Mysore Saturday is shown, also beyond the 60-day window
                 c = {"start": start.isoformat(), "style": "Mysore", "studio": "Mysore Living Room",
                      "lang": "", "address": "", "full": bool(m.get("full"))}
                 if m.get("note"):
