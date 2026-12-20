@@ -126,7 +126,7 @@ def main():
         for m in json.load(open(kids_file, encoding="utf-8")):
             start = datetime.fromisoformat(m["start"]).replace(tzinfo=AMS)
             end = local_end(m, start, DEFAULT_MINUTES)
-            if now <= end + KEEP_AFTER_END and start <= horizon:
+            if now <= end + KEEP_AFTER_END:  # every planned kids lesson is shown, also beyond the 60-day window
                 c = {"start": start.isoformat(), "end": end.isoformat(), "style": m["type"], "studio": "Kids yoga",
                      "lang": "", "address": "", "full": bool(m.get("full"))}
                 if m.get("note"):
