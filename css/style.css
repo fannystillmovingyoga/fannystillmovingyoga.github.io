@@ -104,6 +104,7 @@ h1 em,h2 em,h3 em{color:var(--accent)}
 .s-style{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 .s-place{color:var(--text)}
 .s-cta{font-size:15px;white-space:nowrap}
+.s-cta.is-full,.next-row.is-full .next-cta{color:var(--muted,#8a7d70)}
 .empty{padding:16px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
 .styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .style{border-top:4px solid var(--ink);padding-top:16px;display:grid;gap:8px;align-content:start}

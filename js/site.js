@@ -58,7 +58,7 @@
     }).map(function (r) {
       return { day: r[0], num: r[1], month: r[2], time: r[3], style: r[4], href: r[9] || studios[r[5]] || '#',
         name: r[7] || r[4], place: (placeNames[r[5]] || r[5]) + (r[8] ? ' · ' + r[8] : ''),
-        cta: (r[10] ? r[10] + ' · ' : '') + (r[6] === 'full' ? 'Fully booked' : 'Book') };
+        full: r[6] === 'full', cta: r[6] === 'full' ? 'Fully booked' : (r[10] ? r[10] + ' · ' : '') + 'Book' };
     });
   }
 
@@ -66,10 +66,11 @@
   function renderNext() {
     if (!nextList) return;
     nextList.innerHTML = classes('All').slice(0, 6).map(function (c) {
-      return '<a class="next-row" href="' + esc(c.href) + '"' + ext(c.href) + '>' +
+      var open = c.full ? '<div class="next-row is-full">' : '<a class="next-row" href="' + esc(c.href) + '"' + ext(c.href) + '>';
+      return open +
         '<span class="next-date"><b>' + esc(c.num) + '</b><span>' + esc(c.day) + '</span></span>' +
         '<span class="next-what"><b>' + dot(c.style) + esc(c.name) + '</b><span>' + esc(c.time) + ' · ' + esc(c.place) + '</span></span>' +
-        '<span class="next-cta">' + esc(c.cta) + ' →</span></a>';
+        '<span class="next-cta">' + esc(c.cta) + (c.full ? '</span></div>' : ' →</span></a>');
     }).join('');
   }
   renderNext();
@@ -85,7 +86,8 @@
         '<span class="s-meta"><span class="s-date">' + esc(c.day + ' ' + c.num + ' ' + c.month) + '</span><span class="s-time">' + esc(c.time) + '</span></span>' +
         '<span class="s-style">' + dot(c.style) + esc(c.name) + '</span>' +
         '<span class="s-place">' + esc(c.place) + '</span>' +
-        '<a class="s-cta" href="' + esc(c.href) + '"' + ext(c.href) + '>' + esc(c.cta) + ' →</a></div>';
+        (c.full ? '<span class="s-cta is-full">' + esc(c.cta) + '</span>' :
+          '<a class="s-cta" href="' + esc(c.href) + '"' + ext(c.href) + '>' + esc(c.cta) + ' →</a>') + '</div>';
     }).join('');
     if (empty) empty.hidden = list.length !== 0;
     chips.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-chip') === filter)); });
