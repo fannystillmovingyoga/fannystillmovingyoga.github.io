@@ -52,6 +52,23 @@ one access key per page in the hidden `access_key` field of `mysore-living-room.
 `private-events.html` and `kids-yoga.html`. Submissions are emailed to Fanny's Gmail.
 Web3Forms access keys are meant to be public, so committing them is fine.
 
+## Analytics (Google Analytics 4)
+
+GA (`G-E5F032SEFM`) loads only after a visitor accepts cookies (`js/site.js`).
+`js/site.js` also sends these booking events (only for visitors who accepted):
+
+| Event | When |
+|-------|------|
+| `booking_mysore` | Mysore Living Room form sent successfully |
+| `booking_kids` | Peuter- & Kleuteryoga form sent successfully |
+| `booking_private` | Private & Events form sent successfully |
+| `booking_studio` | Click on a studio "Book" link (param `studio`) |
+| `retreat_click` | Click on the link to the retreat website |
+
+A new form needs `data-track="booking_..."` on its `<form>`. Mark the events as key events in GA
+(Admin → Data display → Events). Use UTM-tagged links when sharing the site
+(e.g. `?utm_source=instagram&utm_medium=social&utm_campaign=bio`).
+
 ## Studio class schedule (bsport sync)
 
 `scripts/build_schedule.py` reads Fanny's private bsport "Sync calendar" links and writes

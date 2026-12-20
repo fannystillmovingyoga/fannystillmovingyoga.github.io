@@ -199,6 +199,7 @@
       }).then(function (r) {
         if (r.status !== 200) throw new Error('status ' + r.status);
         form.reset(); done();
+        track(form.getAttribute('data-track') || 'booking_form', { page: location.pathname });
       }).catch(function () {
         btn.disabled = false; btn.textContent = label;
         var msg = form.querySelector('.form-error');
@@ -206,6 +207,30 @@
         msg.textContent = 'Sending did not work. Please try again or email fanny.stillmovingyoga@gmail.com. / Versturen is niet gelukt. Probeer het opnieuw of mail naar fanny.stillmovingyoga@gmail.com.';
       });
     });
+  });
+
+  /* ---------- Booking tracking (Google Analytics events) ----------
+     Sent only when the visitor accepted cookies (window.gtag exists only then).
+     - booking_mysore / booking_kids / booking_private: a form was sent successfully
+       (name set by data-track on the <form>).
+     - booking_studio: a click on a studio "Book" link (Yogapoint, De Flow Studio,
+       Yoga Moves, Bluebirds), with the studio's name in "studio".
+     - retreat_click: a click on the link to the retreat website.
+     In Google Analytics, mark these as key events (Admin > Events). */
+  function track(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
+  var studioHosts = { 'yogapoint.nl': 'Yogapoint', 'deflowstudio.nl': 'De Flow Studio',
+    'yogamoves.nl': 'Yoga Moves', 'blue-birds.nl': 'Bluebirds West' };
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !a.hostname) return;
+    var host = a.hostname.replace(/^www\./, '');
+    if (studioHosts[host]) {
+      track('booking_studio', { studio: studioHosts[host], page: location.pathname });
+    } else if (host === 'stillmovingretreat.github.io') {
+      track('retreat_click', { page: location.pathname });
+    }
   });
 
   /* ---------- Preview only: all pages in one file, switched by the #name in the address ---------- */
