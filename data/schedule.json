@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T11:45+01:00",
+ "updated": "2026-12-20T10:39+01:00",
  "classes": [
   {
    "start": "2026-12-21T19:00:00+01:00",
@@ -107,6 +107,14 @@
    "start": "2027-02-13T10:15:00+01:00",
    "style": "Kleuteryoga",
    "studio": "Kids yoga",
+   "lang": "",
+   "address": "",
+   "full": false
+  },
+  {
+   "start": "2027-02-20T07:30:00+01:00",
+   "style": "Mysore",
+   "studio": "Mysore Living Room",
    "lang": "",
    "address": "",
    "full": false
