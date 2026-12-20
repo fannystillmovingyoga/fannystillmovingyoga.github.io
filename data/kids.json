@@ -1,9 +1,8 @@
 [
- {"start": "2026-12-19T11:00", "type": "Peuteryoga", "note": "1 last spot"},
- {"start": "2027-01-16T10:45", "type": "Kleuteryoga"},
- {"start": "2027-01-23T09:30", "type": "Peuteryoga"},
- {"start": "2027-01-23T10:20", "type": "(Groot)ouder & Kind yoga"},
- {"start": "2027-02-06T11:00", "type": "(Groot)ouder & Kind yoga"},
- {"start": "2027-02-13T09:30", "type": "Peuteryoga"},
- {"start": "2027-02-13T10:15", "type": "Kleuteryoga"}
+ {"start": "2027-01-16T10:45", "type": "Kleuteryoga", "end": "11:30"},
+ {"start": "2027-01-23T09:30", "type": "Peuteryoga", "end": "10:00"},
+ {"start": "2027-01-23T10:20", "type": "(Groot)ouder & Kind yoga", "end": "11:00"},
+ {"start": "2027-02-06T11:00", "type": "(Groot)ouder & Kind yoga", "end": "11:40"},
+ {"start": "2027-02-13T09:30", "type": "Peuteryoga", "end": "10:00"},
+ {"start": "2027-02-13T10:15", "type": "Kleuteryoga", "end": "11:00"}
 ]

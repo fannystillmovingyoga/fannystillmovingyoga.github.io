@@ -103,20 +103,58 @@
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (data) {
-      var now = Date.now();
-      var live = (data.classes || []).filter(function (c) { return new Date(c.start).getTime() > now - 3600000; });
-      raw = live.map(function (c) {
+      liveClasses = data.classes || [];
+      showLive();
+      [].slice.call(doc.querySelectorAll('.sample')).forEach(function (el) { el.hidden = true; });
+      setInterval(showLive, 60 * 1000); /* also while the page stays open */
+    }).catch(function () { /* no live data yet: keep the example dates */ });
+  }
+  /* A class leaves every list 1 hour after it ends (its "end", else start + 90 minutes). */
+  var liveClasses = null;
+  function classGone(c, now) {
+    var end = c.end ? new Date(c.end).getTime() : new Date(c.start).getTime() + 90 * 60000;
+    return now >= end + 3600000;
+  }
+  function showLive() {
+    var now = Date.now();
+    var live = liveClasses.filter(function (c) { return !classGone(c, now); });
+    raw = live.map(function (c) {
         // c.start is already in Amsterdam time: read the parts straight from the string.
         var d = c.start.slice(0, 10).split('-'), t = c.start.slice(11, 16);
         var wd = DAYS[new Date(Date.UTC(+d[0], +d[1] - 1, +d[2])).getUTCDay()];
         return [wd, d[2], MONTHS[+d[1] - 1], t, c.style, c.studio, c.full ? 'full' : '', c.title || '', c.room || '', c.url || '', c.note || ''];
-      });
-      [].slice.call(doc.querySelectorAll('.sample')).forEach(function (el) { el.hidden = true; });
-      renderNext();
-      var pressed = chips.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
-      renderAll(pressed ? pressed.getAttribute('data-chip') : 'All');
-    }).catch(function () { /* no live data yet: keep the example dates */ });
+    });
+    renderNext();
+    var pressed = chips.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+    renderAll(pressed ? pressed.getAttribute('data-chip') : 'All');
   }
+
+  /* Anything marked data-end="2027-01-02T09:00" (for example a date in a booking form)
+     is removed 1 hour after that time, Amsterdam time. */
+  function pruneEnded() {
+    var now = Date.now();
+    [].slice.call(doc.querySelectorAll('[data-end]')).forEach(function (el) {
+      var v = el.getAttribute('data-end');
+      if (!/[+-]\d\d:\d\d$|Z$/.test(v)) v += amsOffset(v);
+      if (now >= new Date(v).getTime() + 3600000) {
+        var sel = el.parentNode;
+        el.parentNode.removeChild(el);
+        if (sel && sel.tagName === 'SELECT' && el.selected) {
+          var first = [].slice.call(sel.options).filter(function (o) { return !o.disabled; })[0];
+          if (first) first.selected = true;
+        }
+      }
+    });
+  }
+  /* Amsterdam's UTC offset on that date: +01:00 in winter, +02:00 in summer (last Sunday of March to last Sunday of October). */
+  function amsOffset(v) {
+    var y = +v.slice(0, 4), m = +v.slice(5, 7), d = +v.slice(8, 10);
+    function lastSun(month) { var x = new Date(Date.UTC(y, month, 0)); return x.getUTCDate() - x.getUTCDay(); }
+    var summer = (m > 3 && m < 10) || (m === 3 && d >= lastSun(3)) || (m === 10 && d < lastSun(10));
+    return summer ? '+02:00' : '+01:00';
+  }
+  pruneEnded();
+  setInterval(pruneEnded, 60 * 1000);
 
   /* ---------- Forms (Web3Forms) ----------
      Until YOUR_WEB3FORMS_ACCESS_KEY is replaced in the three form pages,

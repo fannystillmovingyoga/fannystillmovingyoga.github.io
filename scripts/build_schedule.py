@@ -21,6 +21,9 @@ STUDIOS = ["De Flow Studio", "Yogapoint", "Yoga Moves"]   # names as written in 
 STYLES = [("mysore", "Ashtanga"), ("ashtanga", "Ashtanga"), ("vinyasa", "Vinyasa"),
           ("slow flow", "Slow Flow"), ("yin", "Yin")]
 DAYS_AHEAD = 60
+MYSORE_MINUTES = 90      # Mysore Living Room: 07:30-09:00
+DEFAULT_MINUTES = 75     # used when a class has no end time
+KEEP_AFTER_END = timedelta(hours=1)  # a class leaves the site 1 hour after it ends
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -71,9 +74,23 @@ def to_class(ev):
     low = title.lower()
     style = next((nice for key, nice in STYLES if key in low), re.sub(r"\s*\(.*?\)\s*", " ", title).replace(" Yoga", "").strip())
     lang = re.search(r"\((ENG|EN|NL|FR|PT)\)", title, re.I)
-    return {"start": start.isoformat(), "style": style, "studio": studio,
+    end = parse_dt(*ev["DTEND"]) if "DTEND" in ev else None
+    if end is None or end <= start:
+        end = start + timedelta(minutes=DEFAULT_MINUTES)
+    return {"start": start.isoformat(), "end": end.isoformat(), "style": style, "studio": studio,
             "lang": lang.group(1).upper() if lang else "",
             "address": unescape(ev.get("LOCATION", ("", ""))[1]).strip()}
+
+
+def local_end(m, start, minutes):
+    """End time of an entry in data/*.json: its "end" ("HH:MM" or a full date-time), else start + minutes."""
+    e = m.get("end")
+    if e:
+        if len(e) <= 5:
+            h, mi = e.split(":")
+            return start.replace(hour=int(h), minute=int(mi))
+        return datetime.fromisoformat(e).replace(tzinfo=AMS)
+    return start + timedelta(minutes=minutes)
 
 
 def main():
@@ -90,15 +107,16 @@ def main():
             ics = r.read().decode("utf-8", "replace")
         for ev in events(ics):
             c = to_class(ev)
-            if c and now <= datetime.fromisoformat(c["start"]) <= horizon and (c["start"], c["studio"]) not in seen:
+            if c and now <= datetime.fromisoformat(c["end"]) + KEEP_AFTER_END and datetime.fromisoformat(c["start"]) <= horizon and (c["start"], c["studio"]) not in seen:
                 seen.add((c["start"], c["studio"]))
                 found.append(c)
     mysore_file = os.path.join(ROOT, "data", "mysore.json")
     if os.path.exists(mysore_file):
         for m in json.load(open(mysore_file, encoding="utf-8")):
             start = datetime.fromisoformat(m["start"]).replace(tzinfo=AMS)
-            if now <= start:  # every planned Mysore Saturday is shown, also beyond the 60-day window
-                c = {"start": start.isoformat(), "style": "Mysore", "studio": "Mysore Living Room",
+            end = local_end(m, start, MYSORE_MINUTES)
+            if now <= end + KEEP_AFTER_END:  # every planned Mysore Saturday is shown, also beyond the 60-day window
+                c = {"start": start.isoformat(), "end": end.isoformat(), "style": "Mysore", "studio": "Mysore Living Room",
                      "lang": "", "address": "", "full": bool(m.get("full"))}
                 if m.get("note"):
                     c["note"] = m["note"]
@@ -107,8 +125,9 @@ def main():
     if os.path.exists(kids_file):
         for m in json.load(open(kids_file, encoding="utf-8")):
             start = datetime.fromisoformat(m["start"]).replace(tzinfo=AMS)
-            if now <= start <= horizon:
-                c = {"start": start.isoformat(), "style": m["type"], "studio": "Kids yoga",
+            end = local_end(m, start, DEFAULT_MINUTES)
+            if now <= end + KEEP_AFTER_END and start <= horizon:
+                c = {"start": start.isoformat(), "end": end.isoformat(), "style": m["type"], "studio": "Kids yoga",
                      "lang": "", "address": "", "full": bool(m.get("full"))}
                 if m.get("note"):
                     c["note"] = m["note"]
@@ -117,9 +136,10 @@ def main():
     if os.path.exists(manual_file):
         for m in json.load(open(manual_file, encoding="utf-8")):
             start = datetime.fromisoformat(m["start"]).replace(tzinfo=AMS)
-            if now <= start <= horizon and (start.isoformat(), m["studio"]) not in seen:
+            end = local_end(m, start, DEFAULT_MINUTES)
+            if now <= end + KEEP_AFTER_END and start <= horizon and (start.isoformat(), m["studio"]) not in seen:
                 seen.add((start.isoformat(), m["studio"]))
-                c = {"start": start.isoformat(), "style": m["style"], "studio": m["studio"],
+                c = {"start": start.isoformat(), "end": end.isoformat(), "style": m["style"], "studio": m["studio"],
                      "lang": m.get("lang", ""), "address": m.get("address", "")}
                 for key in ("title", "room", "url", "note"):
                     if m.get(key):
