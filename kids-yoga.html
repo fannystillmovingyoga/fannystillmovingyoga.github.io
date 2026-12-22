@@ -155,7 +155,7 @@
 <ol class="steps">
 <li>Vraag de cadeaubon aan via het formulier, met de naam die erop mag staan. Een persoonlijke boodschap op de bon kan ook: schrijf die in het opmerkingenveld.</li>
 <li>Je ontvangt van mij een betaallink.</li>
-<li>Binnen 24 uur na ontvangst van je betaling krijg je de cadeaubon per e-mail, om te printen of door te sturen.</li>
+<li>Binnen 48 uur na ontvangst van je betaling krijg je de cadeaubon per e-mail, om te printen of door te sturen.</li>
 </ol>
 </div>
 <div class="actions"><a class="btn" href="#aanmelden">Cadeaubon aanvragen</a></div>
@@ -241,7 +241,7 @@
     child.placeholder = gift ? 'Bijv. Lotte, 3 jaar, met opa Jan' : hint;
     if (note) note.placeholder = gift ? 'Bijv. de persoonlijke boodschap voor op de cadeaubon, of een vraag' : noteHint;
     subject.value = gift ? 'Still Moving Yoga - Cadeaubon Kidsyoga' : plainSubject;
-    thanks.textContent = gift ? 'Binnen 48 uur ontvang je van mij een e-mail met een betaallink. Binnen 24 uur na ontvangst van je betaling stuur ik je de cadeaubon per e-mail.' : plainThanks;
+    thanks.textContent = gift ? 'Binnen 48 uur ontvang je van mij een e-mail met een betaallink. Binnen 48 uur na ontvangst van je betaling stuur ik je de cadeaubon per e-mail.' : plainThanks;
   };
   sel.addEventListener('change', sync);
   sel.form.addEventListener('submit', sync, true); /* before site.js sends the form */
