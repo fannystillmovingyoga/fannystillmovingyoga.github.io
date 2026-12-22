@@ -281,3 +281,12 @@ h1 em,h2 em,h3 em{color:var(--accent)}
 .voucher-lines span{border-bottom:1px solid var(--line-strong);padding-bottom:6px}
 .steps{margin:0;padding-left:22px;display:grid;gap:8px;color:var(--text)}
 @media (max-width:640px){.voucher-name{font-size:32px}.voucher-in{padding:20px 14px 16px}}
+
+/* Kinderfeestje */
+.party-art{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:28px 24px}
+.party-art img{width:auto;height:180px}
+.party-art img:nth-child(1){transform:rotate(-4deg)}
+.party-art img:nth-child(2){height:145px}
+.party-art img:nth-child(3){transform:rotate(4deg)}
+.party-art img:nth-child(n+4){height:110px}
+@media (max-width:640px){.party-art{gap:18px 14px;max-width:380px;margin:0 auto}.party-art img{height:130px}.party-art img:nth-child(2){height:105px}.party-art img:nth-child(n+4){height:80px}}
