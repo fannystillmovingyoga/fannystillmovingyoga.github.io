@@ -267,3 +267,16 @@ h1 em,h2 em,h3 em{color:var(--accent)}
 .consent .btn{min-height:40px;padding:9px 22px}
 .consent[hidden]{display:none}
 .cookie-link{background:none;border:0;padding:0;font:inherit;color:#E2C9A8;text-decoration:underline;cursor:pointer}
+
+/* Cadeau geven */
+.gift-top{align-items:center}
+.voucher{position:relative;background:var(--card);border:1px solid var(--line-strong);padding:14px;transform:rotate(-1.5deg)}
+.voucher-in{border:1px dashed var(--line-strong);padding:26px 24px 20px;display:grid;gap:14px;text-align:center;justify-items:center}
+.voucher-art{display:flex;align-items:flex-end;justify-content:center;gap:18px}
+.voucher-art img{height:104px;width:auto}
+.voucher-art img:nth-child(2){height:58px;align-self:flex-start}
+.voucher-name{font-family:var(--display);font-size:38px;line-height:1.1}
+.voucher-lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%;text-align:left;font-size:14px;color:var(--muted)}
+.voucher-lines span{border-bottom:1px solid var(--line-strong);padding-bottom:6px}
+.steps{margin:0;padding-left:22px;display:grid;gap:8px;color:var(--text)}
+@media (max-width:640px){.voucher-name{font-size:32px}.voucher-in{padding:20px 14px 16px}}
