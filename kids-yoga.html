@@ -229,17 +229,19 @@
   const sel = document.getElementById('k-type');
   document.querySelectorAll('[data-kids-pick]').forEach(a => a.addEventListener('click', () => { if (sel) sel.value = a.dataset.kidsPick; }));
 }
-{ /* Cadeaubon gekozen in het formulier: pas de vraag over het kind, het opmerkingenveld en het onderwerp van de mail aan */
+{ /* Cadeaubon gekozen in het formulier: pas de vraag over het kind, het opmerkingenveld, het onderwerp van de mail en de bedanktekst aan */
   const sel = document.getElementById('k-type'), child = document.getElementById('k-child');
   const label = child.closest('label').firstChild, plain = label.textContent, hint = child.placeholder;
   const note = document.getElementById('k-note'), noteHint = note && note.placeholder;
   const subject = sel.form.querySelector('[name=subject]'), plainSubject = subject.value;
+  const thanks = document.querySelector('[data-form-thanks] .text'), plainThanks = thanks.textContent;
   const sync = () => {
     const gift = sel.value.startsWith('Cadeaubon');
     label.textContent = gift ? 'Voor wie is de cadeaubon? (naam en leeftijd kind)' : plain;
     child.placeholder = gift ? 'Bijv. Lotte, 3 jaar, met opa Jan' : hint;
     if (note) note.placeholder = gift ? 'Bijv. de persoonlijke boodschap voor op de cadeaubon, of een vraag' : noteHint;
     subject.value = gift ? 'Still Moving Yoga - Cadeaubon Kidsyoga' : plainSubject;
+    thanks.textContent = gift ? 'Binnen 48 uur ontvang je van mij een e-mail met een betaallink. Binnen 24 uur na ontvangst van je betaling stuur ik je de cadeaubon per e-mail.' : plainThanks;
   };
   sel.addEventListener('change', sync);
   sel.form.addEventListener('submit', sync, true); /* before site.js sends the form */
