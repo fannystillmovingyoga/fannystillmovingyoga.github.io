@@ -177,7 +177,7 @@
 <label for="k-parent">Jouw naam<input id="k-parent" type="text" name="parent" data-label="Ouder" data-order="4" autocomplete="name" required></label>
 <label for="k-email">E-mail<input id="k-email" type="email" name="email" data-label="E-mail" data-order="5" autocomplete="email" required></label>
 <label for="k-child">Naam en leeftijd van je kind<input id="k-child" type="text" name="child" data-label="Kind" data-order="3" placeholder="Bijv. Lotte, 3 jaar" required></label>
-<label for="k-type">Waarvoor wil je je aanmelden?<select id="k-type" name="type" data-label="Les" data-order="1" required><option>Peuteryoga · za 19 december, 11:00-11:30</option><option>Kleuteryoga · za 16 januari, 11:00-11:45</option><option>Peuteryoga · za 23 januari, 09:30-10:00</option><option>(Groot)ouder &amp; Kind yoga · za 23 januari, 10:20-11:00</option><option>(Groot)ouder &amp; Kind yoga · za 6 februari, 10:30-11:10</option><option>Peuteryoga · za 13 februari, 11:00-11:30</option><option>Kleuteryoga · za 27 februari, 11:00-11:45</option><option>Peuteryoga, andere datum of locatie (in overleg)</option><option>Kleuteryoga, andere datum of locatie (in overleg)</option><option>(Groot)ouder &amp; Kind yoga, andere datum of locatie (in overleg)</option><optgroup label="Cadeau geven"><option>Cadeaubon · Peuteryoga, losse les (€9)</option><option>Cadeaubon · Peuteryoga, 5-lessenkaart (€40)</option><option>Cadeaubon · Kleuteryoga, losse les (€10)</option><option>Cadeaubon · Kleuteryoga, 5-lessenkaart (€45)</option><option>Cadeaubon · (Groot)ouder &amp; Kind yoga, losse les (€13)</option><option>Cadeaubon · (Groot)ouder &amp; Kind yoga, 5-lessenkaart (€60)</option></optgroup><option>Kinderfeestje</option><option>Ik heb eerst een vraag</option></select></label>
+<label for="k-type">Waarvoor wil je je aanmelden?<select id="k-type" name="type" data-label="Les" data-order="1" required><option>Peuteryoga · za 19 december, 11:00-11:30</option><option>Kleuteryoga · za 16 januari, 11:00-11:45</option><option>Peuteryoga · za 23 januari, 09:30-10:00</option><option>(Groot)ouder &amp; Kind yoga · za 23 januari, 10:20-11:00</option><option>(Groot)ouder &amp; Kind yoga · za 6 februari, 10:30-11:10</option><option>Peuteryoga · za 13 februari, 11:00-11:30</option><option>Kleuteryoga · za 27 februari, 11:00-11:45</option><option>Peuteryoga, andere datum of locatie (in overleg)</option><option>Kleuteryoga, andere datum of locatie (in overleg)</option><option>(Groot)ouder &amp; Kind yoga, andere datum of locatie (in overleg)</option><optgroup label="Cadeau geven"><option>Cadeaubon · Peuteryoga, losse les (€9)</option><option>Cadeaubon · Peuteryoga, 5-lessenkaart (€40)</option><option>Cadeaubon · Kleuteryoga, losse les (€10)</option><option>Cadeaubon · Kleuteryoga, 5-lessenkaart (€45)</option><option>Cadeaubon · (Groot)ouder &amp; Kind yoga, losse les (€13)</option><option>Cadeaubon · (Groot)ouder &amp; Kind yoga, 5-lessenkaart (€60)</option></optgroup><option>Kinderfeestje</option><option>Ik heb eerst een vraag</option></select><span class="hint">Cadeaubon? Kies die onderaan in de lijst.</span></label>
 <label for="k-where">Waar?<select id="k-where" name="where" data-label="Locatie" data-order="2"><option>Bij Fanny thuis (Utrecht-Oost)</option><option>Bij jullie thuis of op een andere locatie</option></select></label>
 <label for="k-note">Vraag of opmerking (optioneel)<textarea id="k-note" name="note" data-label="Opmerking" data-order="6" rows="3" placeholder="Bijv. voorkeursdag, een vraag of iets wat ik moet weten over je kind"></textarea></label>
 <input type="hidden" name="access_key" value="f4891f4d-d8f4-4717-ac12-7aaa4b41f040"><input type="hidden" name="from_name" value="Still Moving Yoga"><input type="hidden" name="subject" value="Still Moving Yoga - Kidsyoga Aanmeldingsformulier"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -229,17 +229,20 @@
   const sel = document.getElementById('k-type');
   document.querySelectorAll('[data-kids-pick]').forEach(a => a.addEventListener('click', () => { if (sel) sel.value = a.dataset.kidsPick; }));
 }
-{ /* Cadeaubon gekozen in het formulier: pas de vraag over het kind en het opmerkingenveld aan */
+{ /* Cadeaubon gekozen in het formulier: pas de vraag over het kind, het opmerkingenveld en het onderwerp van de mail aan */
   const sel = document.getElementById('k-type'), child = document.getElementById('k-child');
   const label = child.closest('label').firstChild, plain = label.textContent, hint = child.placeholder;
   const note = document.getElementById('k-note'), noteHint = note && note.placeholder;
+  const subject = sel.form.querySelector('[name=subject]'), plainSubject = subject.value;
   const sync = () => {
     const gift = sel.value.startsWith('Cadeaubon');
     label.textContent = gift ? 'Voor wie is de cadeaubon? (naam en leeftijd kind)' : plain;
     child.placeholder = gift ? 'Bijv. Lotte, 3 jaar, met opa Jan' : hint;
     if (note) note.placeholder = gift ? 'Bijv. de persoonlijke boodschap voor op de cadeaubon, of een vraag' : noteHint;
+    subject.value = gift ? 'Still Moving Yoga - Cadeaubon Kidsyoga' : plainSubject;
   };
   sel.addEventListener('change', sync);
+  sel.form.addEventListener('submit', sync, true); /* before site.js sends the form */
   document.querySelectorAll('[data-kids-pick]').forEach(a => a.addEventListener('click', () => setTimeout(sync)));
 }
 { /* Remove a lesson (its row and its form option) 1 hour after it ends, in Dutch time */
