@@ -141,7 +141,7 @@
 <li>Binnen 48 uur na ontvangst van je betaling krijg je de cadeaubon per e-mail, om te printen of door te sturen.</li>
 </ol>
 </div>
-<div class="actions"><a class="btn" href="#aanmelden">Cadeaubon aanvragen</a></div>
+<div class="actions"><a class="btn" href="#aanmelden" data-kids-what="Cadeaubon kopen">Cadeaubon aanvragen</a></div>
 </div>
 </div>
 </section>
@@ -261,6 +261,59 @@
   sel.addEventListener('change', sync);
   sel.form.addEventListener('submit', sync, true); /* before site.js sends the form */
   document.querySelectorAll('[data-kids-pick]').forEach(a => a.addEventListener('click', () => setTimeout(sync)));
+}
+{ /* Two short menus instead of one long one: first what, then which date (or which voucher).
+     Both are built from the options of #k-type, which stays in the form (hidden) and is what gets sent,
+     so lessons are still added and changed only in that one list. Without JavaScript the long list simply shows. */
+  const sel = document.getElementById('k-type'), full = sel.closest('label');
+  const LOOSE = 'Andere datum of locatie (in overleg)', GIFT = 'Cadeaubon kopen';
+  const split = text => { /* option text -> [what, which] */
+    if (text.startsWith('Cadeaubon · ')) return [GIFT, text.slice(12)];
+    const i = text.indexOf(' · ');
+    if (i > 0) return [text.slice(0, i), text.slice(i + 3)];
+    const j = text.indexOf(', andere datum');
+    return j > 0 ? [text.slice(0, j), LOOSE] : [text, ''];
+  };
+  const menu = (id, text) => {
+    const l = document.createElement('label'), s = document.createElement('select');
+    l.htmlFor = s.id = id; s.required = true;
+    l.append(text, s); full.before(l);
+    return s;
+  };
+  const what = menu('k-what', 'Waarvoor wil je je aanmelden?'), which = menu('k-which', 'Welke datum?');
+  const fill = (s, hint, items) => {
+    const first = new Option(hint, ''); first.disabled = true; first.hidden = true;
+    s.replaceChildren(first, ...items.map(([text, value]) => new Option(text, value)));
+  };
+  const parts = () => [...sel.options].map(o => [...split(o.text), o.value]);
+  const showWhich = (group, value) => {
+    const items = parts().filter(x => x[0] === group), several = items.length > 1 || (items[0] && items[0][1] !== '');
+    fill(which, group === GIFT ? 'Kies een cadeaubon' : 'Kies een datum', items.map(x => [x[1], x[2]]));
+    which.closest('label').firstChild.textContent = group === GIFT ? 'Welke cadeaubon?' : 'Welke datum?';
+    which.closest('label').hidden = which.disabled = !several;
+    which.value = value || '';
+  };
+  const build = (group, value) => {
+    fill(what, 'Maak een keuze', [...new Set(parts().map(x => x[0]))].map(g => [g, g]));
+    what.value = group || '';
+    showWhich(what.value, value);
+  };
+  const choose = value => { sel.value = value; sel.dispatchEvent(new Event('change')); };
+  what.addEventListener('change', () => { showWhich(what.value); choose(parts().find(x => x[0] === what.value)[2]); });
+  which.addEventListener('change', () => choose(which.value));
+  /* the "Reserveer" and "aanvragen" buttons fill in both menus */
+  document.querySelectorAll('[data-kids-pick]').forEach(a => a.addEventListener('click', () => {
+    const p = parts().find(x => x[2] === a.dataset.kidsPick);
+    if (p) build(p[0], p[2]);
+  }));
+  document.querySelectorAll('[data-kids-what]').forEach(a => a.addEventListener('click', () => {
+    build(a.dataset.kidsWhat);
+    what.dispatchEvent(new Event('change'));
+  }));
+  /* a past lesson is removed from the list: rebuild, keeping what was chosen */
+  new MutationObserver(() => build(what.value, which.value)).observe(sel, {childList: true});
+  full.hidden = true;
+  build();
 }
 { /* Remove a lesson (its row and its form option) 1 hour after it ends, in Dutch time */
   const MONTHS = {jan:1, feb:2, mrt:3, maa:3, apr:4, mei:5, jun:6, jul:7, aug:8, sep:9, okt:10, nov:11, dec:12};
