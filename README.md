@@ -21,6 +21,7 @@ Edit the HTML/CSS directly and refresh the browser. Pushing to `main` publishes 
 | `mysore-living-room.html` | Mysore Living Room: info, booking form |
 | `kids-yoga.html` | Peuter- & Kleuteryoga (Dutch): lessons, prices, form |
 | `private-events.html` | Private, corporate & events: request form |
+| `retreats.html` | Retreats: group photo, text, waiting list and retreat website buttons (same text as the Retreats section on `index.html`) |
 | `about.html` | About Fanny |
 | `css/style.css` | All styling (shared by every page) |
 | `js/site.js` | Menu, schedule and forms (shared by every page) |
