@@ -23,15 +23,20 @@ Edit the HTML/CSS directly and refresh the browser. Pushing to `main` publishes 
 | `private-events.html` | Private, corporate & events: request form |
 | `retreats.html` | Retreats: group photo, text, guest quotes, waiting list and retreat website buttons (same text as the Retreats section on `index.html`) |
 | `about.html` | About Fanny |
+| `workshop-scott-johnson.html` | Workshop with Scott Johnson, 27–30 May 2027: program, price with early-bird counter, FAQ; "Book your mat" opens an email to Fanny |
 | `css/style.css` | All styling (shared by every page) |
 | `js/site.js` | Menu, schedule and forms (shared by every page) |
 | `data/` | `schedule.json` (built automatically) and `mysore.json` |
 | `scripts/`, `.github/` | Half-hourly bsport schedule update on GitHub Actions |
 | `img/` | Photos and illustrations |
 
-The header, menu and footer are repeated in each page. When you change one, change it in all six pages.
+The header, menu and footer are repeated in each page. When you change one, change it in all eight pages.
 
 ## Content that needs manual updates
+
+- **Workshop early-bird counter** (`workshop-scott-johnson.html`): after each paid early-bird
+  booking, change `var EARLY_BIRD_SOLD = 0;` near the bottom of the page (0 to 6). The text and dots
+  update themselves, and the early bird closes automatically after 31 January 2027 or at 6.
 
 - **Mysore Living Room dates**, in two places that must match:
   - `data/mysore.json` (shown in "Next up" and the schedule). Add `"full": true` for a

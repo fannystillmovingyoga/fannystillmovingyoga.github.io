@@ -301,3 +301,62 @@ h1 em,h2 em,h3 em{color:var(--accent)}
 .party-art img:nth-child(3){transform:rotate(4deg)}
 .party-art img:nth-child(n+4){height:110px}
 @media (max-width:640px){.party-art{gap:18px 14px;max-width:380px;margin:0 auto}.party-art img{height:130px}.party-art img:nth-child(2){height:105px}.party-art img:nth-child(n+4){height:80px}}
+
+/* Workshop: Scott Johnson, May 2027 (workshop-scott-johnson.html) */
+.sj-hero{text-align:center;padding-top:40px;padding-bottom:48px;display:grid;gap:18px;justify-items:center}
+.sj-hero .lede{max-width:none;font-size:20px}
+.sj-facts{display:flex;justify-content:center;align-items:baseline;gap:14px;color:var(--text);font-size:15px}
+.sj-facts span+span:before{content:"·";margin-right:14px;color:var(--muted)}
+.sj-facts b{font-family:var(--display);font-weight:400;font-size:30px;color:var(--ink);margin-right:4px}
+.sj-mosaic{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:min(80vh,760px)}
+.sj-mosaic .photo{display:flex;flex-direction:column;min-height:0}
+.sj-mosaic .photo img{flex:1;min-height:0;height:auto}
+.sj-mosaic .sj-big{grid-row:1/3}
+.sj-lead{font-size:20px;line-height:1.6}
+.sj-portrait{aspect-ratio:4/5;height:auto}
+.sj-fanny-ph{aspect-ratio:4/5;height:auto;object-position:50% 40%}
+.sj-fanny p{color:var(--text);max-width:62ch}
+.sj-fanny .sig{font-family:var(--display);font-style:italic;font-size:24px;color:var(--accent);margin-top:8px}
+.sj-fanny .sig span{display:block;font-family:var(--body);font-style:normal;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.sj-prog{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;margin-top:34px;align-items:start}
+.sj-timeline{border-left:1px solid var(--ink);padding-left:28px}
+.sj-it{position:relative;padding-bottom:24px}
+.sj-it:before{content:'';position:absolute;left:-33px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--sand);border:1px solid var(--ink)}
+.sj-it.is-break{color:var(--muted)}
+.sj-h{font-size:14px;letter-spacing:.06em;color:var(--muted)}
+.sj-t{font-family:var(--display);font-size:26px;line-height:1.2}
+.sj-d{font-size:15px;color:var(--text)}
+.sj-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.sj-th{background:var(--card);border:1px solid var(--line);padding:22px 20px;display:flex;flex-direction:column;gap:8px}
+.sj-th-s{font-family:var(--display);font-style:italic;font-size:19px;color:var(--accent);line-height:1.2}
+.sj-th-t{font-family:var(--display);font-size:24px;line-height:1.15}
+.sj-band{display:flex;justify-content:center;padding-top:88px}
+.sj-band img{width:auto;max-width:100%;max-height:calc(100vh - 120px);height:auto}
+.sj-price{max-width:520px;margin:0 auto;text-align:center;display:grid;gap:10px;justify-items:center;padding:44px}
+.sj-price-n{font-family:var(--display);font-size:64px;line-height:1}
+.sj-eb{border-top:1px solid var(--line);margin-top:8px;padding-top:16px;color:var(--text)}
+.sj-eb b{color:var(--ink)}
+[data-eb="line"]{display:block;margin-bottom:8px}
+.sj-dots{display:flex;gap:7px;justify-content:center;margin:12px 0 10px}
+.sj-dots span{width:12px;height:12px;border-radius:50%;border:1px solid var(--accent);background:var(--accent)}
+.sj-dots span.gone{background:transparent;border-color:var(--line)}
+.sj-prac>div{grid-template-columns:130px minmax(0,1fr)}
+.sj-bar{position:sticky;bottom:0;z-index:5;background:var(--ink);color:var(--paper)}
+.sj-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.sj-bar span{font-size:15px}
+.sj-bar .btn{background:var(--paper);color:var(--ink);border-color:var(--paper);min-height:40px;padding:9px 22px;white-space:nowrap}
+.sj-bar .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+@media (max-width:860px){
+  .sj-mosaic{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto}
+  .sj-mosaic .sj-big{grid-row:auto}
+  .sj-mosaic .photo img{flex:none;aspect-ratio:3/2}
+  .sj-prog{grid-template-columns:minmax(0,1fr);gap:44px}
+  .sj-band{padding-top:60px}
+}
+@media (max-width:640px){
+  .sj-themes{grid-template-columns:minmax(0,1fr)}
+  .sj-prac>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .sj-price{padding:32px 20px}
+  .sj-bar span{font-size:13px}
+  .sj-bar .sj-eb-txt{display:none}
+}
