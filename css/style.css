@@ -345,9 +345,16 @@ h1 em,h2 em,h3 em{color:var(--accent)}
 .sj-eb{border-top:1px solid var(--line);margin-top:8px;padding-top:16px;color:var(--text)}
 .sj-eb b{color:var(--ink)}
 [data-eb="line"]{display:block;margin-bottom:8px}
-.sj-dots{display:flex;gap:7px;justify-content:center;margin:12px 0 10px}
-.sj-dots span{width:12px;height:12px;border-radius:50%;border:1px solid var(--accent);background:var(--accent)}
-.sj-dots span.gone{background:transparent;border-color:var(--line)}
+/* Early-bird mats: one per ticket, .gone = booked. Filled by the counter script on the workshop page */
+.sj-left:empty{display:none}
+.sj-left b{font-weight:600;color:var(--ink)}
+.sj-mats{display:flex;gap:6px}
+.sj-mats i{width:13px;height:30px;border-radius:4px;background:#A5532F;border:1.5px solid #A5532F}
+.sj-mats i.gone{background:transparent;border:1.5px dashed var(--line-strong)}
+.sj-eb .sj-left{display:grid;gap:8px;justify-items:center;margin:16px 0 8px}
+.sj-eb .sj-left:empty{display:none}
+.sj-eb .sj-mats{gap:9px}
+.sj-eb .sj-mats i{width:20px;height:46px;border-radius:5px}
 .sj-prac>div{grid-template-columns:130px minmax(0,1fr)}
 /* Workshop booking card: floats above the page and stops just before the footer */
 .sj-bar{position:sticky;bottom:16px;z-index:5;padding:0 32px;margin-bottom:40px;pointer-events:none}
@@ -356,6 +363,8 @@ h1 em,h2 em,h3 em{color:var(--accent)}
 .sj-bar-t b{font-family:var(--display);font-size:28px;font-weight:500;line-height:1.1}
 .sj-bar-t span{font-size:15px;color:var(--text)}
 .sj-bar-t span:empty{display:none}
+.sj-bar .sj-left{display:flex;align-items:center;gap:14px;margin-left:auto;margin-right:12px;font-size:15px}
+.sj-bar .sj-left:empty{display:none}
 .sj-bar .btn{background:#A5532F;color:var(--white);border-color:#A5532F;font-weight:600;min-height:48px;padding:12px 30px;white-space:nowrap}
 .sj-bar .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
 @media (max-width:860px){
@@ -363,6 +372,7 @@ h1 em,h2 em,h3 em{color:var(--accent)}
   .sj-mosaic .sj-big{grid-row:auto}
   .sj-prog{grid-template-columns:minmax(0,1fr);gap:44px}
   .sj-band{padding-top:60px}
+  .sj-bar .sj-left{flex-direction:column;gap:5px;font-size:14px;white-space:nowrap}
 }
 @media (max-width:640px){
   .sj-themes{grid-template-columns:minmax(0,1fr)}
@@ -372,6 +382,13 @@ h1 em,h2 em,h3 em{color:var(--accent)}
   .sj-bar .wrap{padding:12px 12px 12px 18px;border-radius:16px}
   .sj-bar-t b{font-size:22px}
   .sj-bar-t span{font-size:13px}
-  .sj-bar .btn{padding:11px 18px}
+  .sj-bar .btn{padding:11px 18px;grid-column:2;grid-row:1/3}
+  .sj-bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}
+  .sj-bar-t{grid-column:1}
+  .sj-bar .sj-left{flex-direction:row;grid-column:1;grid-row:2;gap:7px;margin:0;font-size:13px}
+  .sj-bar .sj-eb-w{display:none}
+  .sj-bar .sj-mats{gap:3px}
+  .sj-bar .sj-mats i{width:7px;height:15px;border-radius:2px;border-width:1px}
   .sj-bar .sj-eb-txt{display:none}
 }
+@media (max-width:360px){.sj-bar .wrap{padding:12px;column-gap:8px}.sj-bar-t b{font-size:19px;white-space:nowrap}.sj-bar .btn{padding:10px 13px;font-size:14px}}
