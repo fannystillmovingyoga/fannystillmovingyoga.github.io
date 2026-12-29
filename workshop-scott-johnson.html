@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Karla:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261229d">
+<link rel="stylesheet" href="css/style.css?v=20261229e">
 </head>
 <body data-mysore-url="mysore-living-room.html">
 <header class="site-header"><div class="wrap">
@@ -99,7 +99,7 @@
 <div class="faq"><details><summary>Do I need experience with Ashtanga?</summary><p>No. All levels are welcome, from complete beginners to seasoned practitioners. Joining with an injury or discomfort? Just let us know beforehand so we can support you well.</p></details><details><summary>What is Mysore style?</summary><p>In Mysore-style practice everyone moves through the Ashtanga sequence at their own pace, with their own breath. Scott walks around the room and guides each student individually, with instructions and hands-on adjustments. Never practiced this way? That's fine, you'll be shown what to do.</p></details><details><summary>What's included in the price?</summary><p>All sessions on all four days: pranayama and meditation, Mysore-style practice, the philosophy sessions and the four asana workshops, 22 hours in total. Food isn't included, but there are cafés and supermarkets just around the corner.</p></details><details><summary>How does the early bird work?</summary><p>The first 6 Full Program tickets purchased by 31 January 2027 cost €375 instead of €395. Once they're gone, or after 31 January, the regular price applies.</p></details><details><summary>How many people will there be?</summary><p>It's a deliberately small group of no more than 15 students. That way Scott can get to know your practice and give you plenty of personal guidance and attention throughout the four days.</p></details><details><summary>What should I bring?</summary><p>Your own mat.</p></details><details><summary>In which language is the workshop taught?</summary><p>In English.</p></details><details><summary>What if I can't come after all?</summary><p>If you cancel by 1 April 2027, you get a full refund minus a €25 admin fee. If you cancel between 2 and 29 April 2027, you get 50% back, minus a €25 admin fee. From 30 April 2027, we can't give a refund.</p></details><details><summary>I have another question.</summary><p>Send an email to <a href="mailto:fanny.stillmovingyoga@gmail.com">fanny.stillmovingyoga@gmail.com</a> and I'll get back to you.</p></details></div>
 </div></section>
 
-<div class="sj-bar"><div class="wrap"><span><b>€395</b> Full Program<span class="sj-eb-txt" data-eb="bar"> · Early bird €375 for the first 6 tickets, until 31 January 2027</span></span><a class="btn" href="mailto:fanny.stillmovingyoga@gmail.com?subject=Still%20Moving%20Yoga%20-%20Scott%20Johnson%20workshop%20May%202027&amp;body=Hi%20Fanny%2C%0A%0AI%27d%20like%20to%20book%20a%20mat%20for%20the%20Ashtanga%20workshop%20with%20Scott%20Johnson%20%2827%E2%80%9330%20May%202027%2C%20Nieuw%20Rotsoord%2C%20Utrecht%29.%0A%0ATicket%3A%20Full%20Program%20%28%E2%82%AC375%20early%20bird%20if%20still%20available%2C%20otherwise%20%E2%82%AC395%29%0A%0AName%3A%0APhone%20number%3A%0AAnything%20you%27d%20like%20to%20know%20about%20my%20practice%20or%20injuries%3A%0A%0AThank%20you%21">Book your mat</a></div></div>
+<div class="sj-bar"><div class="wrap"><div class="sj-bar-t"><b>€395 Full Program</b><span data-eb="bar">Early bird €375<span class="sj-eb-txt"> for the first 6 tickets, until 31 January 2027</span></span></div><a class="btn" href="mailto:fanny.stillmovingyoga@gmail.com?subject=Still%20Moving%20Yoga%20-%20Scott%20Johnson%20workshop%20May%202027&amp;body=Hi%20Fanny%2C%0A%0AI%27d%20like%20to%20book%20a%20mat%20for%20the%20Ashtanga%20workshop%20with%20Scott%20Johnson%20%2827%E2%80%9330%20May%202027%2C%20Nieuw%20Rotsoord%2C%20Utrecht%29.%0A%0ATicket%3A%20Full%20Program%20%28%E2%82%AC375%20early%20bird%20if%20still%20available%2C%20otherwise%20%E2%82%AC395%29%0A%0AName%3A%0APhone%20number%3A%0AAnything%20you%27d%20like%20to%20know%20about%20my%20practice%20or%20injuries%3A%0A%0AThank%20you%21">Book your mat</a></div></div>
 </main>
 <footer class="site-footer">
 <div class="wrap footer-top">
@@ -133,13 +133,13 @@ var EARLY_BIRD_SOLD = 0;
     bar = '';
   } else if (sold === 0) {
     line = '<b>Early bird €375</b> for the first 6 tickets, until 31 January 2027. After that, or once all 6 are sold, the price is €395.';
-    bar = ' · Early bird €375 for the first 6 tickets, until 31 January 2027';
+    bar = 'Early bird €375<span class="sj-eb-txt"> for the first 6 tickets, until 31 January 2027</span>';
   } else {
     line = '<b>Early bird €375</b>: ' + left + ' of 6 tickets left, until 31 January 2027. After that, or once all 6 are sold, the price is €395.';
-    bar = ' · Early bird €375: ' + left + ' of 6 left, until 31 January 2027';
+    bar = 'Early bird €375: ' + left + ' of 6 left<span class="sj-eb-txt">, until 31 January 2027</span>';
   }
   document.querySelectorAll('[data-eb="line"]').forEach(function (el) { el.innerHTML = line; });
-  document.querySelectorAll('[data-eb="bar"]').forEach(function (el) { el.textContent = bar; });
+  document.querySelectorAll('[data-eb="bar"]').forEach(function (el) { el.innerHTML = bar; });
   document.querySelectorAll('[data-eb="dots"]').forEach(function (el) {
     if (closed) { el.style.display = 'none'; return; }
     var h = '';

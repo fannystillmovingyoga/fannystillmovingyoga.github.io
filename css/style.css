@@ -349,11 +349,15 @@ h1 em,h2 em,h3 em{color:var(--accent)}
 .sj-dots span{width:12px;height:12px;border-radius:50%;border:1px solid var(--accent);background:var(--accent)}
 .sj-dots span.gone{background:transparent;border-color:var(--line)}
 .sj-prac>div{grid-template-columns:130px minmax(0,1fr)}
-.sj-bar{position:sticky;bottom:0;z-index:5;background:var(--ink);color:var(--paper)}
-.sj-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
-.sj-bar span{font-size:15px}
-.sj-bar .btn{background:var(--paper);color:var(--ink);border-color:var(--paper);min-height:40px;padding:9px 22px;white-space:nowrap}
-.sj-bar .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+/* Workshop booking card: floats above the page and stops just before the footer */
+.sj-bar{position:sticky;bottom:16px;z-index:5;padding:0 32px;margin-bottom:40px;pointer-events:none}
+.sj-bar .wrap{max-width:1096px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px 16px 28px;background:var(--white);border:1px solid var(--line-strong);border-radius:20px;box-shadow:0 12px 36px rgba(43,36,32,.22);pointer-events:auto}
+.sj-bar-t{display:grid;gap:2px}
+.sj-bar-t b{font-family:var(--display);font-size:28px;font-weight:500;line-height:1.1}
+.sj-bar-t span{font-size:15px;color:var(--text)}
+.sj-bar-t span:empty{display:none}
+.sj-bar .btn{background:#A5532F;color:var(--white);border-color:#A5532F;font-weight:600;min-height:48px;padding:12px 30px;white-space:nowrap}
+.sj-bar .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
 @media (max-width:860px){
   .sj-mosaic{grid-template-columns:minmax(0,1fr)}
   .sj-mosaic .sj-big{grid-row:auto}
@@ -364,6 +368,10 @@ h1 em,h2 em,h3 em{color:var(--accent)}
   .sj-themes{grid-template-columns:minmax(0,1fr)}
   .sj-prac>div{grid-template-columns:minmax(0,1fr);gap:2px}
   .sj-price{padding:32px 20px}
-  .sj-bar span{font-size:13px}
+  .sj-bar{padding:0 14px;bottom:12px;margin-bottom:28px}
+  .sj-bar .wrap{padding:12px 12px 12px 18px;border-radius:16px}
+  .sj-bar-t b{font-size:22px}
+  .sj-bar-t span{font-size:13px}
+  .sj-bar .btn{padding:11px 18px}
   .sj-bar .sj-eb-txt{display:none}
 }
