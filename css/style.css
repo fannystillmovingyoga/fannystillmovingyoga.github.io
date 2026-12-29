@@ -54,6 +54,8 @@ h1 em,h2 em,h3 em{color:var(--accent)}
 .site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:16px;padding-bottom:16px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);font-family:var(--display);font-size:16px;letter-spacing:.26em;text-transform:uppercase}
 .brand img{width:158px;height:158px}
+/* The name is already in the logo: hidden on screen, kept for screen readers */
+.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .site-nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px}
 .site-nav a{color:var(--ink);text-decoration:none;padding:10px 0;border-bottom:1px solid transparent}
 .site-nav a:hover{border-bottom-color:var(--line-strong)}
@@ -213,12 +215,15 @@ h1 em,h2 em,h3 em{color:var(--accent)}
   .styles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:860px){
+/* Menu button as soon as the menu no longer fits beside the logo */
+@media (max-width:1000px){
   .js .nav-toggle{display:inline-flex;align-items:center}
   .js .site-nav{display:none;flex-basis:100%;flex-direction:column;gap:0;border-top:1px solid var(--line);padding-top:6px}
   .js .site-nav.open{display:flex}
   .site-nav a{padding:12px 0}
   .site-nav a:hover,.site-nav a[aria-current="page"]{border-bottom-color:transparent}
+}
+@media (max-width:860px){
   .split,.about,.kids-top,.kids-info,.about-teaser{grid-template-columns:minmax(0,1fr);gap:36px}
   .cols3{grid-template-columns:minmax(0,1fr);gap:24px}
   .section{padding:60px 0}
