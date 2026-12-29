@@ -308,6 +308,9 @@ h1 em,h2 em,h3 em{color:var(--accent)}
 @media (max-width:640px){.party-art{gap:18px 14px;max-width:380px;margin:0 auto}.party-art img{height:130px}.party-art img:nth-child(2){height:105px}.party-art img:nth-child(n+4){height:80px}}
 
 /* Workshop: Scott Johnson, May 2027 (workshop-scott-johnson.html) */
+/* Text sections start on the same left line as the photos, at the usual reading width */
+.sj .narrow{max-width:1160px}
+.sj .narrow>:not(.text){max-width:796px}
 .sj-hero{text-align:center;padding-top:40px;padding-bottom:48px;display:grid;gap:18px;justify-items:center}
 .sj-hero .lede{max-width:none;font-size:20px}
 .sj-facts{display:flex;justify-content:center;align-items:baseline;gap:14px;color:var(--text);font-size:15px}
