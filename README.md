@@ -35,7 +35,7 @@ The header, menu and footer are repeated in each page. When you change one, chan
 ## Content that needs manual updates
 
 - **Workshop early-bird counter** (`workshop-scott-johnson.html`): after each paid early-bird
-  booking, change the number in `var EARLY_BIRD_SOLD = 3;` near the bottom of the page (0 to 6). The text and mats
+  booking, change the number in `var EARLY_BIRD_SOLD = 4;` near the bottom of the page (0 to 6). The text and mats
   update themselves, and the early bird closes automatically after 31 January 2027 or at 6.
 
 - **Mysore Living Room dates**, in two places that must match:
